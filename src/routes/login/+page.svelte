@@ -1,32 +1,64 @@
+
 <script lang="ts">
   import Input from '#lib/components/Input.svelte';
+  import Button from '#lib/components/Button.svelte';
+
   let email = $state('');
   let password = $state('');
+
+  function handleLogin(event: SubmitEvent) {
+    event.preventDefault();
+
+    console.log({ email, password });
+  }
 </script>
 
-<main class="auth-page">
-  <div class="auth-card">
-    <p class="brand">NitroStack</p>
-    <h1>Welcome back</h1>
-    <form class="form" onsubmit={(e) => { e.preventDefault(); window.location.href = '/home'; }}>
-      <Input label="Email address" type="email" required bind:value={email} />
-      <Input label="Password" type="password" required bind:value={password} />
-      <div class="meta-row">
-        <a href="/signup">Don't have an account? Sign up</a>
-        <a href="/login">Forgot Password</a>
-      </div>
-      <button class="btn-primary" type="submit">Login</button>
-    </form>
-  </div>
-</main>
+<div class="flex min-h-[80vh] items-center justify-center p-6">
+  <div class="w-full max-w-md rounded-xl border border-base-300 bg-base-100 p-8">
 
-<style>
-  .auth-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); }
-  .auth-card { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-100); }
-  .brand { margin: 0; font-weight: 600; }
-  h1 { margin: 0; font-size: 24px; }
-  .form { display: flex; flex-direction: column; gap: 14px; }
-  .meta-row { display: flex; justify-content: space-between; font-size: 13px; }
-  .meta-row a { color: var(--ink-muted); text-decoration: none; }
-  .btn-primary { height: 38px; border: 0; border-radius: 6px; background: var(--primary); color: var(--bg); font-weight: 500; cursor: pointer; }
-</style>
+    <h1 class="text-2xl font-bold">Welcome back</h1>
+
+    <p class="mt-2 text-sm text-base-content/60">
+      Sign in to your NitroStack account.
+    </p>
+
+    <form class="mt-8 space-y-5" onsubmit={handleLogin}>
+
+      <Input
+        label="Email address"
+        name="email"
+        type="email"
+        placeholder="Enter your email"
+        helperText="Use your registered email address."
+        bind:value={email}
+        required
+      />
+
+      <Input
+        label="Password"
+        name="password"
+        type="password"
+        placeholder="Enter your password"
+        bind:value={password}
+        required
+      />
+
+      <div class="flex justify-end">
+        <a href="/forgot-password" class="text-sm link link-primary">
+          Forgot password?
+        </a>
+      </div>
+
+      <Button type="submit" variant="primary">
+        Sign in
+      </Button>
+
+    </form>
+
+    <p class="mt-6 text-center text-sm text-base-content/60">
+      Don't have an account?
+      <a href="/signup" class="link link-primary">Sign up</a>
+    </p>
+
+  </div>
+</div>

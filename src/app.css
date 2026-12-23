@@ -3,3 +3,4 @@
     themes: dark --default, light;
 }
 @import "./lib/styles/themes.css";
+@import './lib/styles/typography.css';
