@@ -1,5 +1,6 @@
 <script lang="ts">
   import AppShell from '#lib/components/AppShell.svelte';
+  import Button from '#lib/components/Button.svelte';
   import Input from '#lib/components/Input.svelte';
 
   let recipient = $state('+91 8974563215');
@@ -22,7 +23,7 @@
         <span>Message</span>
         <textarea rows="5" bind:value={message}></textarea>
       </label>
-      <button class="btn-primary" type="submit">Send message</button>
+      <Button type="submit" fullWidth>Send message</Button>
       {#if sent}
         <p class="status">Demo message queued for {recipient}.</p>
       {/if}
@@ -47,7 +48,6 @@
   .preview-header { font-size: 12px; color: var(--ink-muted); margin-bottom: 10px; }
   .sender { font-family: var(--font-mono); font-size: 12px; margin-bottom: 8px; }
   .bubble { margin: 0; padding: 12px; border-radius: 8px; background: var(--surface-200); font-size: 13px; line-height: 1.5; }
-  .btn-primary { height: 38px; border: 0; border-radius: 6px; background: var(--primary); color: var(--bg); font-weight: 500; cursor: pointer; }
   .status { margin: 0; font-size: 13px; color: var(--success, #4ade80); }
   @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
 </style>

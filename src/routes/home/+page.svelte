@@ -3,6 +3,7 @@
 	import StatCard from '#lib/components/StatCard.svelte';
 	import DataTable, { type Column } from '#lib/components/DataTable.svelte';
 	import ChannelTag from '#lib/components/ChannelTag.svelte';
+	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import Tabs, { type TabItem } from '#lib/components/Tabs.svelte';
 
 	let mode = $state<'Dev' | 'Production'>('Dev');
@@ -22,13 +23,9 @@
 
 	const columns: Column<LogRow>[] = [
 		{ key: 'id', label: 'Message ID', mono: true, sortable: true },
-		{
-			key: 'channel',
-			label: 'Channel',
-			cell: channelCell
-		},
+		{ key: 'channel', label: 'Channel', cell: channelCell },
 		{ key: 'recipient', label: 'Recipient', mono: true },
-		{ key: 'status', label: 'Status', sortable: true }
+		{ key: 'status', label: 'Status', sortable: true, cell: statusCell }
 	];
 
 	const rows: LogRow[] = [
@@ -40,6 +37,10 @@
 
 {#snippet channelCell(row: LogRow)}
 	<ChannelTag channel={row.channel} size="sm" />
+{/snippet}
+
+{#snippet statusCell(row: LogRow)}
+	<StatusBadge status={row.status} />
 {/snippet}
 
 <AppShell

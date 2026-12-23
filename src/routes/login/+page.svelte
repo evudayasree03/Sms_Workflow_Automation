@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import Button from '#lib/components/Button.svelte';
   import Input from '#lib/components/Input.svelte';
   let email = $state('');
   let password = $state('');
@@ -21,7 +22,7 @@
         <a href="/signup">Don't have an account? Sign up</a>
         <a href="/forgot-password">Forgot Password</a>
       </div>
-      <button class="btn-primary" type="submit">Login</button>
+      <Button type="submit" fullWidth>Login</Button>
     </form>
   </div>
 </main>
@@ -34,5 +35,4 @@
   .form { display: flex; flex-direction: column; gap: 14px; }
   .meta-row { display: flex; justify-content: space-between; font-size: 13px; }
   .meta-row a { color: var(--ink-muted); text-decoration: none; }
-  .btn-primary { height: 38px; border: 0; border-radius: 6px; background: var(--primary); color: var(--bg); font-weight: 500; cursor: pointer; }
 </style>

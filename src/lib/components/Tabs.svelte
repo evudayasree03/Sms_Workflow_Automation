@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Button from '#lib/components/Button.svelte';
+
   export interface TabItem {
     id: string;
     label: string;
@@ -22,7 +24,7 @@
     onchange
   }: Props = $props();
 
-  let buttonRefs: Array<HTMLButtonElement | null> = [];
+  let buttonRefs = $state<Array<{ focus: () => void } | null>>([]);
 
   function selectTab(index: number, focus = false) {
     const tab = tabs[index];
@@ -72,11 +74,13 @@
   aria-label={ariaLabel}
 >
   {#each tabs as tab, index (tab.id)}
-    <button
+    <Button
       bind:this={buttonRefs[index]}
       type="button"
       role="tab"
-      class={{ 'tabs__tab': true, 'tabs__tab--active': value === tab.id }}
+      variant="ghost"
+      size="sm"
+      class={`tabs__tab${value === tab.id ? ' tabs__tab--active' : ''}`}
       aria-selected={value === tab.id}
       disabled={tab.disabled}
       tabindex={value === tab.id ? 0 : -1}
@@ -87,7 +91,7 @@
       {#if tab.count !== undefined}
         <span class="tabs__count">{tab.count}</span>
       {/if}
-    </button>
+    </Button>
   {/each}
 </div>
 
@@ -107,7 +111,7 @@
     width: 100%;
   }
 
-  .tabs__tab {
+  :global(.ns-btn.tabs__tab) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -127,27 +131,27 @@
     transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
   }
 
-  .tabs--full .tabs__tab {
+  :global(.tabs--full .ns-btn.tabs__tab) {
     flex: 1;
   }
 
-  .tabs__tab:hover:not(:disabled):not(.tabs__tab--active) {
+  :global(.ns-btn.tabs__tab:hover:not(:disabled):not(.tabs__tab--active)) {
     color: var(--ink);
     background: var(--surface-200);
   }
 
-  .tabs__tab--active {
+  :global(.ns-btn.tabs__tab--active) {
     background: var(--surface-200);
     border-color: var(--line-strong);
     color: var(--ink);
   }
 
-  .tabs__tab:focus-visible {
+  :global(.ns-btn.tabs__tab:focus-visible) {
     outline: 2px solid var(--primary);
     outline-offset: 1px;
   }
 
-  .tabs__tab:disabled {
+  :global(.ns-btn.tabs__tab:disabled) {
     opacity: 0.45;
     cursor: not-allowed;
   }
@@ -159,7 +163,7 @@
     color: var(--ink-muted);
   }
 
-  .tabs__tab--active .tabs__count {
+  :global(.ns-btn.tabs__tab--active) .tabs__count {
     color: var(--ink);
   }
 </style>

@@ -1,4 +1,5 @@
 <script lang="ts" generics="T extends Record<string, unknown>">
+  import Button from '#lib/components/Button.svelte';
   import type { Snippet } from 'svelte';
 
   export interface Column<T> {
@@ -82,12 +83,18 @@
               : 'none'}
           >
             {#if col.sortable}
-              <button type="button" class="ns-sort-btn" onclick={() => toggleSort(col.key)}>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                class="ns-sort-btn"
+                onclick={() => toggleSort(col.key)}
+              >
                 <span>{col.label}</span>
                 <span class="ns-sort-indicator" aria-hidden="true">
                   {sortKey === col.key ? (sortDir === 'asc' ? '↑' : '↓') : '↕'}
                 </span>
-              </button>
+              </Button>
             {:else}
               {col.label}
             {/if}
@@ -137,22 +144,26 @@
         Page <strong class="ns-mono">{page}</strong> of <strong class="ns-mono">{totalPages}</strong>
       </span>
       <div class="ns-pagination__controls">
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="sm"
           class="ns-page-btn"
           disabled={page <= 1}
           onclick={() => (page = Math.max(1, page - 1))}
         >
           Previous
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
+          variant="outline"
+          size="sm"
           class="ns-page-btn"
           disabled={page >= totalPages}
           onclick={() => (page = Math.min(totalPages, page + 1))}
         >
           Next
-        </button>
+        </Button>
       </div>
     </div>
   {/if}
@@ -191,7 +202,7 @@
     border-bottom: 0;
   }
 
-  .ns-sort-btn {
+  :global(.ns-btn.ns-sort-btn) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -233,7 +244,7 @@
     gap: 8px;
   }
 
-  .ns-page-btn {
+  :global(.ns-btn.ns-page-btn) {
     height: 30px;
     padding: 0 10px;
     border-radius: 6px;
@@ -244,7 +255,7 @@
     cursor: pointer;
   }
 
-  .ns-page-btn:disabled {
+  :global(.ns-btn.ns-page-btn:disabled) {
     opacity: 0.45;
     cursor: not-allowed;
   }

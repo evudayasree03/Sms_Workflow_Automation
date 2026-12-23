@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Button from '#lib/components/Button.svelte';
   import Input from '#lib/components/Input.svelte';
 
   let email = $state('');
@@ -16,7 +17,7 @@
     {:else}
       <form class="form" onsubmit={(event) => { event.preventDefault(); submitted = true; }}>
         <Input label="Email address" type="email" required bind:value={email} />
-        <button class="btn-primary" type="submit">Send reset instructions</button>
+        <Button type="submit" fullWidth>Send reset instructions</Button>
       </form>
     {/if}
 

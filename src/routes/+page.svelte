@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Button from '#lib/components/Button.svelte';
+
   let theme = $state('dark');
 
   function toggleTheme() {
@@ -10,9 +12,9 @@
     );
   }
 </script>
-<button class="btn btn-ghost" onclick={toggleTheme}>
+<Button variant="ghost" onclick={toggleTheme}>
   Toggle theme
-</button>
+</Button>
 
 <div class="min-h-screen bg-base-100 text-base-content p-8">
 
@@ -21,17 +23,17 @@
     </h1>
 
     <div class="mt-6 flex gap-4">
-        <button class="btn btn-primary">
+        <Button variant="primary">
             Primary
-        </button>
+        </Button>
 
-        <button class="btn btn-accent">
+        <Button variant="accent">
             Ignition
-        </button>
+        </Button>
 
-        <button class="btn btn-secondary">
+        <Button variant="secondary">
             Secondary
-        </button>
+        </Button>
     </div>
 
     <div class="card bg-base-200 p-6 mt-8">

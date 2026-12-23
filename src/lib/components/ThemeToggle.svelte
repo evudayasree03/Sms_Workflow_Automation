@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Button from '#lib/components/Button.svelte';
 	import { onMount } from 'svelte';
 
 	let theme = $state<'dark' | 'light'>('dark');
@@ -26,18 +27,20 @@
 	});
 </script>
 
-<button
+<Button
 	class="theme-toggle"
 	type="button"
+	variant="outline"
+	size="sm"
 	aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
 	onclick={toggleTheme}
 >
 	<span class="theme-toggle__indicator" aria-hidden="true"></span>
 	{theme === 'dark' ? 'Dark' : 'Light'}
-</button>
+</Button>
 
 <style>
-	.theme-toggle {
+	:global(.ns-btn.theme-toggle) {
 		position: fixed;
 		z-index: 20;
 		top: 10px;
@@ -55,7 +58,7 @@
 		cursor: pointer;
 	}
 
-	.theme-toggle:hover {
+	:global(.ns-btn.theme-toggle:hover:not(:disabled)) {
 		background: var(--surface-200);
 	}
 

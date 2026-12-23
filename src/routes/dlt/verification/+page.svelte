@@ -1,5 +1,6 @@
 <script lang="ts">
   import AppShell from '#lib/components/AppShell.svelte';
+  import Button from '#lib/components/Button.svelte';
   import Input from '#lib/components/Input.svelte';
 
   let country = $state('India');
@@ -23,7 +24,7 @@
         <strong class="file-name">{selectedFileName}</strong>
       {/if}
     </label>
-    <button type="submit" class="btn-primary">Submit for Verification</button>
+    <Button type="submit" fullWidth>Submit for Verification</Button>
     {#if submitted}
       <p class="status">Verification document submitted for review.</p>
     {/if}
@@ -35,6 +36,5 @@
   .form { max-width: 480px; display: flex; flex-direction: column; gap: 16px; }
   .upload { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 12px; border: 1px dashed var(--line-strong); background: var(--surface-100); font-size: 13px; color: var(--ink-muted); }
   .file-name { font-family: var(--font-mono); color: var(--ink); }
-  .btn-primary { height: 38px; border: 0; border-radius: 6px; background: var(--primary); color: var(--bg); font-weight: 500; cursor: pointer; }
   .status { margin: 0; font-size: 13px; color: var(--success, #4ade80); }
 </style>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import Button from '#lib/components/Button.svelte';
   import Input from '#lib/components/Input.svelte';
   import Stepper, { type StepItem } from '#lib/components/Stepper.svelte';
 
@@ -41,15 +42,15 @@
         <label class="check"><input type="checkbox" bind:checked={agreeTerms} required /> Agree for Terms and Conditions</label>
         <label class="check"><input type="checkbox" bind:checked={promoConsent} /> Consent for sending promotional Messages*</label>
         <label class="check"><input type="checkbox" bind:checked={captchaVerified} required /> I'm not a robot (CAPTCHA)</label>
-        <button class="btn-primary" type="submit">Sign Up</button>
+        <Button type="submit" fullWidth>Sign Up</Button>
       </form>
     {:else}
       <form class="form" onsubmit={continueToOrganisation}>
         <Input label="Verify your email — Enter the OTP" mono maxlength={6} bind:value={emailOtp} required />
         <Input label="Verify your mobile number — Enter the OTP" mono maxlength={6} bind:value={mobileOtp} required />
         <div class="row">
-          <button class="btn-secondary" type="button" onclick={() => (stepIndex = 0)}>Back</button>
-          <button class="btn-primary" type="submit">Continue</button>
+          <Button type="button" variant="secondary" fullWidth onclick={() => (stepIndex = 0)}>Back</Button>
+          <Button type="submit" fullWidth>Continue</Button>
         </div>
       </form>
     {/if}
@@ -64,7 +65,5 @@
   .form { display: flex; flex-direction: column; gap: 14px; }
   .check { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-muted); }
   .row { display: flex; gap: 10px; }
-  .btn-primary, .btn-secondary { height: 38px; padding: 0 16px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; flex: 1; }
-  .btn-primary { border: 0; background: var(--primary); color: var(--bg); }
-  .btn-secondary { border: 1px solid var(--line-strong); background: transparent; color: var(--ink); }
+  .row :global(.ns-btn--full) { flex: 1; }
 </style>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import Button from '#lib/components/Button.svelte';
   import Input from '#lib/components/Input.svelte';
   import Stepper, { type StepItem } from '#lib/components/Stepper.svelte';
 
@@ -35,7 +36,7 @@
       <Input label="Organisation type" bind:value={orgType} />
       <Input label="Industry" bind:value={industry} />
       <Input label="Country" required bind:value={country} />
-      <button class="btn-primary" type="submit">Continue</button>
+      <Button type="submit" fullWidth>Continue</Button>
     </form>
   </div>
 </main>
@@ -46,5 +47,4 @@
   .brand { margin: 0; font-weight: 600; }
   h1 { margin: 0; font-size: 22px; }
   .form { display: flex; flex-direction: column; gap: 14px; }
-  .btn-primary { height: 38px; border: 0; border-radius: 6px; background: var(--primary); color: var(--bg); font-weight: 500; cursor: pointer; }
 </style>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import AppShell from '#lib/components/AppShell.svelte';
+  import Button from '#lib/components/Button.svelte';
   import Input from '#lib/components/Input.svelte';
 
   let peId = $state('');
@@ -26,19 +27,19 @@
     {#each headers as h, i}
       <Input label="Registered headers / Sender IDs (character limit - 6)" mono maxlength={6} bind:value={headers[i]} />
     {/each}
-    <button type="button" class="btn-secondary" onclick={() => (headers = [...headers, ''])}>+ Add Header</button>
+    <Button type="button" variant="secondary" onclick={() => (headers = [...headers, ''])}>+ Add Header</Button>
 
     {#each templateIds as t, i}
       <Input label="Registered content template IDs" mono bind:value={templateIds[i]} />
     {/each}
-    <button type="button" class="btn-secondary" onclick={() => (templateIds = [...templateIds, ''])}>+ Add Template ID</button>
+    <Button type="button" variant="secondary" onclick={() => (templateIds = [...templateIds, ''])}>+ Add Template ID</Button>
 
     <label class="check">
       <input type="checkbox" bind:checked={confirmed} required />
       I confirm that these registration details belong to my business.
     </label>
 
-    <button type="submit" class="btn-primary">Verify DLT Details</button>
+    <Button type="submit" fullWidth>Verify DLT Details</Button>
   </form>
 </AppShell>
 
@@ -46,7 +47,4 @@
   h1 { margin: 0 0 20px; font-size: 24px; }
   .form { max-width: 480px; display: flex; flex-direction: column; gap: 14px; }
   .check { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-muted); }
-  .btn-primary, .btn-secondary { height: 38px; padding: 0 14px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; }
-  .btn-primary { border: 0; background: var(--primary); color: var(--bg); }
-  .btn-secondary { border: 1px solid var(--line-strong); background: transparent; color: var(--ink); }
 </style>

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Button from '#lib/components/Button.svelte';
+
   export interface StepItem {
     id: string;
     label: string;
@@ -28,8 +30,10 @@
   <ol class="ns-stepper__list">
     {#each stepsWithStatus as step, index (step.id)}
       <li class="ns-stepper__item ns-stepper__item--{step.status}">
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="sm"
           class="ns-stepper__btn"
           aria-current={step.status === 'current' ? 'step' : undefined}
           disabled={!onselect}
@@ -44,7 +48,7 @@
               <span class="ns-stepper__desc">{step.description}</span>
             {/if}
           </span>
-        </button>
+        </Button>
       </li>
     {/each}
   </ol>
@@ -64,7 +68,7 @@
     flex: 1 1 160px;
   }
 
-  .ns-stepper__btn {
+  :global(.ns-btn.ns-stepper__btn) {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -78,17 +82,17 @@
     cursor: pointer;
   }
 
-  .ns-stepper__btn:disabled {
+  :global(.ns-btn.ns-stepper__btn:disabled) {
     cursor: default;
   }
 
-  .ns-stepper__item--current .ns-stepper__btn {
+  :global(.ns-stepper__item--current .ns-btn.ns-stepper__btn) {
     border-color: var(--primary);
     color: var(--ink);
     background: var(--surface-200);
   }
 
-  .ns-stepper__item--complete .ns-stepper__btn {
+  :global(.ns-stepper__item--complete .ns-btn.ns-stepper__btn) {
     border-color: var(--line-strong);
     color: var(--ink);
   }
