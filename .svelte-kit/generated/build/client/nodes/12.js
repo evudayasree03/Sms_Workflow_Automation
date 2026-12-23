@@ -1,1 +1,0 @@
-export { default as component } from "../../../../../src/routes/test-message/+page.svelte";
