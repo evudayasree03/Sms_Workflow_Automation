@@ -1,0 +1,1 @@
+export { default as component } from "../../../../../src/routes/onboarding/org/+page.svelte";
