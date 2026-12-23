@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import Input from '#lib/components/Input.svelte';
   import Stepper, { type StepItem } from '#lib/components/Stepper.svelte';
 
@@ -14,6 +15,11 @@
     { id: 'step1', label: 'Step 1 of 2 — Account' },
     { id: 'step2', label: 'Step 2 of 2 — Organisation Information' }
   ];
+
+  async function createAccount(event: SubmitEvent) {
+    event.preventDefault();
+    await goto('/onboarding/created');
+  }
 </script>
 
 <main class="page">
@@ -21,7 +27,7 @@
     <p class="brand">NitroStack</p>
     <h1>Organisation Information</h1>
     <Stepper {steps} currentIndex={1} />
-    <form class="form" onsubmit={(e) => { e.preventDefault(); window.location.href = '/onboarding/created'; }}>
+    <form class="form" onsubmit={createAccount}>
       <Input label="Organisation name" required bind:value={orgName} />
       <Input label="Organisation email" type="email" required bind:value={orgEmail} />
       <Input label="Organisation mobile number" type="tel" mono required bind:value={orgMobile} />

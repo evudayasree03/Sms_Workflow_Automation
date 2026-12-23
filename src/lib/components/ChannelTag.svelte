@@ -14,9 +14,11 @@
 </script>
 
 <span
-  class="channel-tag"
-  class:channel-tag--sm={size === 'sm'}
-  class:channel-tag--mono={mono}
+  class={{
+    'channel-tag': true,
+    'channel-tag--sm': size === 'sm',
+    'channel-tag--mono': mono
+  }}
   data-channel={channel.toLowerCase()}
 >
   {#if icon}

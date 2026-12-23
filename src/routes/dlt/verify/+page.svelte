@@ -1,18 +1,24 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import AppShell from '#lib/components/AppShell.svelte';
   import Input from '#lib/components/Input.svelte';
 
   let peId = $state('');
   let operator = $state('');
   let businessName = $state('');
-  let headers = $state(['XXXXXX']);
-  let templateIds = $state(['XXXXXXXXXX']);
+  let headers = $state(['']);
+  let templateIds = $state(['']);
   let confirmed = $state(false);
+
+  async function submitVerification(event: SubmitEvent) {
+    event.preventDefault();
+    await goto('/dlt/verification');
+  }
 </script>
 
 <AppShell mode="Production" activeNav="Templates">
   <h1>Continue With PE ID</h1>
-  <form class="form" onsubmit={(e) => { e.preventDefault(); window.location.href = '/dlt/verification'; }}>
+  <form class="form" onsubmit={submitVerification}>
     <Input label="Principal Entity (PE) ID" mono required bind:value={peId} />
     <Input label="DLT portal/operator" required bind:value={operator} />
     <Input label="Registered business name" required bind:value={businessName} />

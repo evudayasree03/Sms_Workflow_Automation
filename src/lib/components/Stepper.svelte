@@ -12,23 +12,31 @@
   }
 
   let { steps, currentIndex = 0, onselect }: Props = $props();
+
+  type StepStatus = 'complete' | 'current' | 'upcoming';
+
+  function getStepStatus(index: number): StepStatus {
+    return index < currentIndex ? 'complete' : index === currentIndex ? 'current' : 'upcoming';
+  }
+
+  const stepsWithStatus = $derived(
+    steps.map((step, index) => ({ ...step, status: getStepStatus(index) }))
+  );
 </script>
 
 <nav class="ns-stepper" aria-label="Progress">
   <ol class="ns-stepper__list">
-    {#each steps as step, index (step.id)}
-      {@const status =
-        index < currentIndex ? 'complete' : index === currentIndex ? 'current' : 'upcoming'}
-      <li class="ns-stepper__item ns-stepper__item--{status}">
+    {#each stepsWithStatus as step, index (step.id)}
+      <li class="ns-stepper__item ns-stepper__item--{step.status}">
         <button
           type="button"
           class="ns-stepper__btn"
-          aria-current={status === 'current' ? 'step' : undefined}
+          aria-current={step.status === 'current' ? 'step' : undefined}
           disabled={!onselect}
           onclick={() => onselect?.(index)}
         >
           <span class="ns-stepper__index">
-            {status === 'complete' ? '✓' : String(index + 1).padStart(2, '0')}
+            {step.status === 'complete' ? '✓' : String(index + 1).padStart(2, '0')}
           </span>
           <span class="ns-stepper__text">
             <span class="ns-stepper__label">{step.label}</span>

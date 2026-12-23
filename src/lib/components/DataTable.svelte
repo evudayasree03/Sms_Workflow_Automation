@@ -111,7 +111,7 @@
             {#each columns as col (col.key)}
               <td
                 style:text-align={col.align ?? 'left'}
-                class:ns-mono={col.mono}
+                class={{ 'ns-mono': col.mono }}
               >
                 {#if col.cell}
                   {@render col.cell(row)}

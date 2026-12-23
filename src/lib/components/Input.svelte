@@ -44,7 +44,7 @@
   );
 </script>
 
-<div class="ns-field" class:ns-field--disabled={disabled}>
+<div class={{ 'ns-field': true, 'ns-field--disabled': disabled }}>
   {#if label}
     <label class="ns-label" for={uid}>
       <span>{label}</span>
@@ -54,7 +54,7 @@
     </label>
   {/if}
 
-  <div class="ns-input-wrap" class:ns-input-wrap--error={hasError}>
+  <div class={{ 'ns-input-wrap': true, 'ns-input-wrap--error': hasError }}>
     {#if prefix}
       <span class="ns-affix ns-affix--prefix">{@render prefix()}</span>
     {/if}
@@ -71,8 +71,7 @@
       bind:value
       aria-invalid={hasError}
       aria-describedby={describedBy}
-      class="ns-input"
-      class:ns-input--mono={mono}
+      class={{ 'ns-input': true, 'ns-input--mono': mono }}
       oninput={(e) => onchange?.((e.currentTarget as HTMLInputElement).value)}
     />
 

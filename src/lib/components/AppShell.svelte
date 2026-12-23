@@ -34,7 +34,7 @@
     { label: 'Billing', href: '/home#billing' },
     { label: 'Wallet', href: '/home#wallet' },
     { label: 'Logs', href: '/home#logs' },
-    { label: 'Settings', href: '/onboarding/org' }
+    { label: 'Settings', href: '/home#settings' }
   ];
 </script>
 
@@ -71,8 +71,10 @@
       {#each navItems as item}
         <a
           href={item.href}
-          class="ns-nav__link"
-          class:ns-nav__link--active={activeNav === item.label}
+          class={{
+            'ns-nav__link': true,
+            'ns-nav__link--active': activeNav === item.label
+          }}
         >
           {item.label}
         </a>
@@ -104,9 +106,9 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 20px 16px;
+    padding: 24px 16px;
     border-right: 1px solid var(--line);
-    background: var(--surface-100);
+    background: var(--bg-subtle);
   }
 
   .ns-brand {
@@ -166,7 +168,7 @@
     justify-content: flex-end;
     gap: 16px;
     height: 52px;
-    padding: 0 32px;
+    padding: 0 160px 0 32px;
     border-bottom: 1px solid var(--line);
     font-size: 12px;
   }
@@ -190,6 +192,9 @@
     .ns-sidebar {
       border-right: 0;
       border-bottom: 1px solid var(--line);
+    }
+    .ns-topbar {
+      padding-right: 140px;
     }
   }
 </style>

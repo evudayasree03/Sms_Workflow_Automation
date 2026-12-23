@@ -67,22 +67,19 @@
 </script>
 
 <div
-  class="tabs"
-  class:tabs--full={fullWidth}
+  class={{ tabs: true, 'tabs--full': fullWidth }}
   role="tablist"
   aria-label={ariaLabel}
 >
   {#each tabs as tab, index (tab.id)}
-    {@const active = value === tab.id}
     <button
       bind:this={buttonRefs[index]}
       type="button"
       role="tab"
-      class="tabs__tab"
-      class:tabs__tab--active={active}
-      aria-selected={active}
+      class={{ 'tabs__tab': true, 'tabs__tab--active': value === tab.id }}
+      aria-selected={value === tab.id}
       disabled={tab.disabled}
-      tabindex={active ? 0 : -1}
+      tabindex={value === tab.id ? 0 : -1}
       onclick={() => selectTab(index)}
       onkeydown={(e) => handleKeydown(e, index)}
     >

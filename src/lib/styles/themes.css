@@ -5,14 +5,14 @@
 
     --color-base-100: #000000;
     --color-base-200: #111111;
-    --color-base-300: #2E2E2E;
+    --color-base-300: #1A1A1A;
     --color-base-content: #EDEDED;
 
     --color-primary: #FFFFFF;
     --color-primary-content: #000000;
 
-    --color-secondary: #A1A1A1;
-    --color-secondary-content: #000000;
+    --color-secondary: #1A1A1A;
+    --color-secondary-content: #EDEDED;
 
     --color-accent: #FF5B1F;
     --color-accent-content: #000000;
@@ -42,14 +42,14 @@
 
     --color-base-100: #FFFFFF;
     --color-base-200: #FFFFFF;
-    --color-base-300: #DEDEDE;
+    --color-base-300: #F5F5F5;
     --color-base-content: #0A0A0A;
 
     --color-primary: #0A0A0A;
     --color-primary-content: #FFFFFF;
 
-    --color-secondary: #666666;
-    --color-secondary-content: #FFFFFF;
+    --color-secondary: #F5F5F5;
+    --color-secondary-content: #0A0A0A;
 
     --color-accent: #E5450C;
     --color-accent-content: #FFFFFF;
