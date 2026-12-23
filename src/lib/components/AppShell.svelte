@@ -1,85 +1,67 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  interface Workspace {
-    id: string;
-    name: string;
-    initials?: string;
-  }
-
   interface Props {
     workspace?: string;
-    workspaces?: Workspace[];
-    mode?: 'Development' | 'Production';
+    workspaces?: string[];
+    mode?: 'Dev' | 'Production';
     creditsLabel?: string;
     activeNav?: string;
     children: Snippet;
+    onmodechange?: (mode: 'Dev' | 'Production') => void;
     onworkspacechange?: (workspace: string) => void;
-    onmodechange?: (mode: 'Development' | 'Production') => void;
   }
 
   let {
-    workspace = 'NitroStack',
-    workspaces = [],
-    mode = $bindable('Development'),
-    creditsLabel = '1,000 credits',
+    workspace = 'Zudio Retails',
+    workspaces = ['Zudio Retails', 'WestSide', 'Tata Motors'],
+    mode = $bindable<'Dev' | 'Production'>('Dev'),
+    creditsLabel = '100 Demo Credits',
     activeNav = 'Home',
     children,
-    onworkspacechange,
-    onmodechange
+    onmodechange,
+    onworkspacechange
   }: Props = $props();
 
   let mobileNavOpen = $state(false);
 
-  const navigation = [
-    {
-      section: 'Workspace',
-      items: [
-        { label: 'Home', href: '/home', icon: '⌂' },
-        { label: 'Campaigns', href: '/campaigns', icon: '◫' },
-        { label: 'Contacts', href: '/contacts', icon: '♙' },
-        { label: 'Templates', href: '/templates', icon: '▤' },
-        { label: 'Channels', href: '/channels', icon: '◎' }
-      ]
-    },
-    {
-      section: 'Developers',
-      items: [
-        { label: 'API Keys', href: '/developers/api-keys', icon: '⌘' },
-        { label: 'Webhooks', href: '/developers/webhooks', icon: '↗' },
-        { label: 'Logs', href: '/developers/logs', icon: '≡' }
-      ]
-    },
-    {
-      section: 'Account',
-      items: [
-        { label: 'Analytics', href: '/analytics', icon: '▥' },
-        { label: 'Billing & Wallet', href: '/billing', icon: '◈' },
-        { label: 'Settings', href: '/settings', icon: '⚙' }
-      ]
-    }
+  const navItems = [
+    { label: 'Home', href: '/home', icon: '⌂' },
+    { label: 'Campaigns', href: '/home#campaigns', icon: '◫' },
+    { label: 'APIs', href: '/home#apis', icon: '⌘' },
+    { label: 'Contacts', href: '/home#contacts', icon: '♙' },
+    { label: 'Channels', href: '/test-message', icon: '◎' },
+    { label: 'Templates', href: '/dlt/verify', icon: '▤' },
+    { label: 'Analytics', href: '/home#analytics', icon: '▥' },
+    { label: 'Billing', href: '/home#billing', icon: '◈' },
+    { label: 'Wallet', href: '/home#wallet', icon: '◉' },
+    { label: 'Logs', href: '/home#logs', icon: '≡' },
+    { label: 'Settings', href: '/home#settings', icon: '⚙' }
   ];
 
-  function changeMode(value: string) {
-    if (value !== 'Development' && value !== 'Production') return;
+  function handleWorkspaceChange(value: string) {
+    onworkspacechange?.(value);
+    mobileNavOpen = false;
+  }
+
+  function handleModeChange(value: string) {
+    if (value !== 'Dev' && value !== 'Production') return;
 
     mode = value;
     onmodechange?.(value);
-  }
-
-  function changeWorkspace(value: string) {
-    onworkspacechange?.(value);
-    mobileNavOpen = false;
   }
 </script>
 
 <svelte:window
   onkeydown={(event) => {
-    if (event.key === 'Escape') mobileNavOpen = false;
+    if (event.key === 'Escape') {
+      mobileNavOpen = false;
+    }
   }}
 />
 
-<div class="ns-app-shell">
+<div class="ns-shell">
+
   {#if mobileNavOpen}
     <button
       class="ns-sidebar-overlay"
@@ -88,15 +70,21 @@
     ></button>
   {/if}
 
-  <aside class="ns-sidebar" class:ns-sidebar--open={mobileNavOpen}>
+  <!-- Sidebar -->
+  <aside
+    class="ns-sidebar"
+    class:ns-sidebar--open={mobileNavOpen}
+    aria-label="Workspace navigation"
+  >
+    <!-- Brand -->
     <div class="ns-brand">
       <a href="/home" class="ns-brand__link">
-        <span class="ns-brand__mark">N</span>
+        <span class="ns-brand__logo">N</span>
         <span class="ns-brand__name">NitroStack</span>
       </a>
 
       <button
-        class="ns-mobile-close"
+        class="ns-sidebar__close"
         aria-label="Close navigation"
         onclick={() => (mobileNavOpen = false)}
       >
@@ -104,74 +92,90 @@
       </button>
     </div>
 
+    <!-- Workspace -->
     <div class="ns-workspace">
-      <label for="ns-workspace-select">WORKSPACE</label>
+      <label for="ns-workspace" class="ns-section-label">
+        WORKSPACE
+      </label>
 
-      {#if workspaces.length > 0}
+      <div class="ns-workspace__select-wrap">
+        <span class="ns-workspace__avatar">Z</span>
+
         <select
-          id="ns-workspace-select"
+          id="ns-workspace"
+          class="ns-select"
           value={workspace}
           onchange={(event) =>
-            changeWorkspace((event.currentTarget as HTMLSelectElement).value)}
+            handleWorkspaceChange(
+              (event.currentTarget as HTMLSelectElement).value
+            )}
         >
-          {#each workspaces as item}
-            <option value={item.id}>{item.name}</option>
+          {#each workspaces as ws}
+            <option value={ws}>{ws}</option>
           {/each}
         </select>
-      {:else}
-        <div class="ns-workspace__current">
-          <span class="ns-workspace__avatar">N</span>
-          <span>{workspace}</span>
-        </div>
-      {/if}
+      </div>
     </div>
 
-    <nav class="ns-navigation" aria-label="Main navigation">
-      {#each navigation as group}
-        <div class="ns-nav-group">
-          <p class="ns-nav-group__title">{group.section}</p>
+    <!-- Navigation -->
+    <nav class="ns-nav" aria-label="Main navigation">
+      <p class="ns-section-label ns-nav__heading">MENU</p>
 
-          {#each group.items as item}
-            <a
-              href={item.href}
-              class="ns-nav-link"
-              class:ns-nav-link--active={activeNav === item.label}
-              aria-current={activeNav === item.label ? 'page' : undefined}
-              onclick={() => (mobileNavOpen = false)}
-            >
-              <span class="ns-nav-link__icon" aria-hidden="true">
-                {item.icon}
-              </span>
-              <span>{item.label}</span>
-            </a>
-          {/each}
-        </div>
+      {#each navItems as item}
+        <a
+          href={item.href}
+          class="ns-nav__link"
+          class:ns-nav__link--active={activeNav === item.label}
+          aria-current={activeNav === item.label ? 'page' : undefined}
+          onclick={() => (mobileNavOpen = false)}
+        >
+          <span class="ns-nav__icon" aria-hidden="true">
+            {item.icon}
+          </span>
+
+          <span>{item.label}</span>
+
+          {#if activeNav === item.label}
+            <span class="ns-nav__indicator"></span>
+          {/if}
+        </a>
       {/each}
     </nav>
 
-    <div class="ns-sidebar-footer">
-      <div class="ns-help-card">
-        <span class="ns-help-card__icon">?</span>
-        <div>
+    <!-- Sidebar bottom -->
+    <div class="ns-sidebar__footer">
+      <a href="/docs" class="ns-help">
+        <span class="ns-help__icon">?</span>
+
+        <span class="ns-help__content">
           <strong>Need help?</strong>
-          <span>Visit our documentation</span>
-        </div>
-        <a href="/docs" aria-label="Open documentation">↗</a>
-      </div>
+          <small>Visit documentation</small>
+        </span>
+
+        <span class="ns-help__arrow">↗</span>
+      </a>
 
       <div class="ns-user">
         <div class="ns-user__avatar">U</div>
+
         <div class="ns-user__details">
           <strong>My Account</strong>
           <span>Workspace member</span>
         </div>
-        <a href="/settings" aria-label="Account settings">···</a>
+
+        <a href="/home#settings" class="ns-user__menu" aria-label="Account settings">
+          ···
+        </a>
       </div>
     </div>
   </aside>
 
-  <div class="ns-main">
+  <!-- Main area -->
+  <div class="ns-main-wrap">
+
+    <!-- Topbar -->
     <header class="ns-topbar">
+
       <div class="ns-topbar__left">
         <button
           class="ns-menu-button"
@@ -182,37 +186,53 @@
           ☰
         </button>
 
-        <span class="ns-topbar__workspace">{workspace}</span>
+        <div class="ns-breadcrumb">
+          <span>Workspace</span>
+          <span class="ns-breadcrumb__separator">/</span>
+          <strong>{activeNav}</strong>
+        </div>
       </div>
 
       <div class="ns-topbar__right">
-        <label class="ns-mode">
-          <span class="ns-mode__label">Environment</span>
+
+        <!-- Environment -->
+        <div class="ns-environment">
+          <span class="ns-environment__label">Environment</span>
+
           <select
+            class="ns-mode-select"
             value={mode}
             onchange={(event) =>
-              changeMode((event.currentTarget as HTMLSelectElement).value)}
+              handleModeChange(
+                (event.currentTarget as HTMLSelectElement).value
+              )}
           >
-            <option value="Development">Development</option>
+            <option value="Dev">Dev</option>
             <option value="Production">Production</option>
           </select>
-        </label>
+        </div>
 
-        <a href="/billing" class="ns-credits">
+        <!-- Credits -->
+        <a href="/home#wallet" class="ns-credits">
           <span class="ns-credits__icon">◈</span>
           <span>{creditsLabel}</span>
         </a>
+
       </div>
     </header>
 
+    <!-- Page content -->
     <main class="ns-content">
       {@render children()}
     </main>
+
   </div>
 </div>
 
 <style>
-  .ns-app-shell {
+  /* Main layout */
+
+  .ns-shell {
     display: flex;
     min-height: 100vh;
     background: var(--bg);
@@ -220,22 +240,23 @@
   }
 
   /* Sidebar */
+
   .ns-sidebar {
     position: fixed;
     z-index: 300;
-    top: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0 auto 0 0;
     display: flex;
-    width: var(--sidebar-width);
+    width: 240px;
     flex-direction: column;
     border-right: 1px solid var(--line);
     background: var(--surface-100);
   }
 
+  /* Brand */
+
   .ns-brand {
     display: flex;
-    height: var(--topbar-height);
+    height: 64px;
     flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
@@ -248,16 +269,17 @@
     align-items: center;
     gap: 10px;
     color: var(--ink);
+    text-decoration: none;
   }
 
-  .ns-brand__mark {
+  .ns-brand__logo {
     display: grid;
-    width: 30px;
-    height: 30px;
+    width: 31px;
+    height: 31px;
     place-items: center;
     border-radius: 8px;
     background: var(--primary);
-    color: white;
+    color: #fff;
     font-size: 17px;
     font-weight: var(--font-bold);
   }
@@ -268,7 +290,7 @@
     letter-spacing: -0.04em;
   }
 
-  .ns-mobile-close {
+  .ns-sidebar__close {
     display: none;
     border: 0;
     background: transparent;
@@ -277,134 +299,155 @@
   }
 
   /* Workspace */
+
   .ns-workspace {
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    padding: 20px 16px 16px;
+    gap: 10px;
+    padding: 22px 16px 18px;
   }
 
-  .ns-workspace > label {
+  .ns-section-label {
+    margin: 0;
     color: var(--ink-muted);
     font-size: 10px;
     font-weight: var(--font-semibold);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
   }
 
-  .ns-workspace select {
-    width: 100%;
-    min-height: 40px;
-    padding: 0 10px;
+  .ns-workspace__select-wrap {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 9px;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
     background: var(--surface-200);
-    color: var(--ink);
-    font-size: var(--text-sm);
-  }
-
-  .ns-workspace__current {
-    display: flex;
-    min-height: 40px;
-    align-items: center;
-    gap: 10px;
-    color: var(--ink);
-    font-size: var(--text-sm);
-    font-weight: var(--font-medium);
   }
 
   .ns-workspace__avatar {
     display: grid;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
     place-items: center;
-    border-radius: 7px;
-    background: var(--surface-200);
+    border-radius: 6px;
+    background: rgb(241 90 50 / 12%);
     color: var(--primary);
+    font-size: 12px;
     font-weight: var(--font-semibold);
+  }
+
+  .ns-select {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+  }
+
+  .ns-select option,
+  .ns-mode-select option {
+    background: var(--surface-100);
+    color: var(--ink);
   }
 
   /* Navigation */
-  .ns-navigation {
-    flex: 1;
-    overflow-y: auto;
-    padding: 8px 12px 20px;
-  }
 
-  .ns-nav-group {
-    margin-bottom: 24px;
-  }
-
-  .ns-nav-group__title {
-    margin: 0 0 8px;
-    padding: 0 10px;
-    color: var(--ink-muted);
-    font-size: 10px;
-    font-weight: var(--font-semibold);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .ns-nav-link {
+  .ns-nav {
     display: flex;
-    min-height: 39px;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    overflow-y: auto;
+    padding: 10px 12px 20px;
+  }
+
+  .ns-nav__heading {
+    margin: 0 0 10px;
+    padding: 0 10px;
+  }
+
+  .ns-nav__link {
+    position: relative;
+    display: flex;
+    min-height: 40px;
     align-items: center;
     gap: 12px;
-    margin-bottom: 3px;
-    padding: 0 10px;
+    padding: 0 11px;
     border: 1px solid transparent;
     border-radius: var(--radius-md);
     color: var(--ink-muted);
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
+    text-decoration: none;
     transition:
+      color var(--transition-fast),
       background var(--transition-fast),
-      color var(--transition-fast);
+      border-color var(--transition-fast);
   }
 
-  .ns-nav-link:hover {
+  .ns-nav__link:hover {
     background: var(--surface-200);
     color: var(--ink);
   }
 
-  .ns-nav-link--active {
+  .ns-nav__link--active {
     border-color: rgb(241 90 50 / 18%);
     background: rgb(241 90 50 / 10%);
     color: var(--primary);
   }
 
-  .ns-nav-link--active:hover {
+  .ns-nav__link--active:hover {
     background: rgb(241 90 50 / 14%);
     color: var(--primary);
   }
 
-  .ns-nav-link__icon {
-    display: inline-grid;
-    width: 18px;
+  .ns-nav__icon {
+    display: grid;
+    width: 19px;
+    flex-shrink: 0;
     place-items: center;
     font-size: 17px;
   }
 
+  .ns-nav__indicator {
+    width: 5px;
+    height: 5px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
   /* Sidebar footer */
-  .ns-sidebar-footer {
+
+  .ns-sidebar__footer {
     padding: 12px;
     border-top: 1px solid var(--line);
   }
 
-  .ns-help-card {
+  .ns-help {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     margin-bottom: 12px;
     padding: 12px 9px;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
     background: var(--surface-200);
+    text-decoration: none;
   }
 
-  .ns-help-card__icon {
+  .ns-help__icon {
     display: grid;
-    width: 24px;
-    height: 24px;
+    width: 25px;
+    height: 25px;
     flex-shrink: 0;
     place-items: center;
     border: 1px solid var(--line-strong);
@@ -414,7 +457,7 @@
     font-weight: var(--font-semibold);
   }
 
-  .ns-help-card > div {
+  .ns-help__content {
     display: flex;
     min-width: 0;
     flex: 1;
@@ -422,20 +465,19 @@
     gap: 3px;
   }
 
-  .ns-help-card strong {
+  .ns-help__content strong {
     color: var(--ink);
     font-size: var(--text-xs);
   }
 
-  .ns-help-card > div span {
+  .ns-help__content small {
     color: var(--ink-muted);
     font-size: 10px;
   }
 
-  .ns-help-card > a,
-  .ns-user > a {
+  .ns-help__arrow {
     color: var(--ink-muted);
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .ns-user {
@@ -447,8 +489,8 @@
 
   .ns-user__avatar {
     display: grid;
-    width: 32px;
-    height: 32px;
+    width: 33px;
+    height: 33px;
     flex-shrink: 0;
     place-items: center;
     border-radius: 50%;
@@ -476,22 +518,31 @@
     font-size: 10px;
   }
 
-  /* Main content */
-  .ns-main {
+  .ns-user__menu {
+    color: var(--ink-muted);
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  /* Main area */
+
+  .ns-main-wrap {
     display: flex;
     min-width: 0;
     min-height: 100vh;
     flex: 1;
     flex-direction: column;
-    margin-left: var(--sidebar-width);
+    margin-left: 240px;
   }
+
+  /* Topbar */
 
   .ns-topbar {
     position: sticky;
     z-index: 100;
     top: 0;
     display: flex;
-    height: var(--topbar-height);
+    height: 64px;
     flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
@@ -508,9 +559,21 @@
     gap: 16px;
   }
 
-  .ns-topbar__workspace {
+  .ns-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     color: var(--ink-muted);
     font-size: var(--text-sm);
+  }
+
+  .ns-breadcrumb strong {
+    color: var(--ink);
+    font-weight: var(--font-medium);
+  }
+
+  .ns-breadcrumb__separator {
+    color: var(--line-strong);
   }
 
   .ns-menu-button {
@@ -521,38 +584,48 @@
     font-size: 20px;
   }
 
-  .ns-mode {
+  /* Environment */
+
+  .ns-environment {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
   }
 
-  .ns-mode__label {
+  .ns-environment__label {
     color: var(--ink-muted);
     font-size: var(--text-xs);
   }
 
-  .ns-mode select {
-    min-height: 34px;
-    padding: 0 9px;
-    border: 1px solid var(--line);
+  .ns-mode-select {
+    min-height: 35px;
+    padding: 0 10px;
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
     background: var(--surface-200);
     color: var(--ink);
     font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    cursor: pointer;
   }
+
+  /* Credits */
 
   .ns-credits {
     display: flex;
-    min-height: 34px;
+    min-height: 35px;
     align-items: center;
-    gap: 7px;
-    padding: 0 11px;
+    gap: 8px;
+    padding: 0 12px;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
     color: var(--ink);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    text-decoration: none;
+    transition:
+      border-color var(--transition-fast),
+      color var(--transition-fast);
   }
 
   .ns-credits:hover {
@@ -565,6 +638,8 @@
     font-size: 15px;
   }
 
+  /* Page content */
+
   .ns-content {
     width: 100%;
     max-width: var(--content-max-width);
@@ -573,11 +648,14 @@
     padding: 32px;
   }
 
+  /* Mobile overlay */
+
   .ns-sidebar-overlay {
     display: none;
   }
 
-  /* Mobile */
+  /* Responsive */
+
   @media (max-width: 900px) {
     .ns-sidebar {
       transform: translateX(-100%);
@@ -597,14 +675,14 @@
       background: rgb(0 0 0 / 55%);
     }
 
-    .ns-mobile-close,
+    .ns-sidebar__close,
     .ns-menu-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
-    .ns-main {
+    .ns-main-wrap {
       margin-left: 0;
     }
 
@@ -626,11 +704,12 @@
       gap: 8px;
     }
 
-    .ns-mode__label {
+    .ns-environment__label {
       display: none;
     }
 
     .ns-credits {
+      gap: 5px;
       padding: 0 8px;
     }
 
