@@ -26,17 +26,17 @@
   let mobileNavOpen = $state(false);
 
   const navItems = [
-    { label: 'Home', href: '/home', icon: '⌂' },
-    { label: 'Campaigns', href: '/home#campaigns', icon: '◫' },
-    { label: 'APIs', href: '/home#apis', icon: '⌘' },
-    { label: 'Contacts', href: '/home#contacts', icon: '♙' },
-    { label: 'Channels', href: '/test-message', icon: '◎' },
-    { label: 'Templates', href: '/dlt/verify', icon: '▤' },
-    { label: 'Analytics', href: '/home#analytics', icon: '▥' },
-    { label: 'Billing', href: '/home#billing', icon: '◈' },
-    { label: 'Wallet', href: '/home#wallet', icon: '◉' },
-    { label: 'Logs', href: '/home#logs', icon: '≡' },
-    { label: 'Settings', href: '/home#settings', icon: '⚙' }
+    { label: 'Home', href: '/home'},
+    { label: 'Campaigns', href: '/home#campaigns'},
+    { label: 'APIs', href: '/home#apis'},
+    { label: 'Contacts', href: '/home#contacts'},
+    { label: 'Channels', href: '/test-message'},
+    { label: 'Templates', href: '/dlt/verify'},
+    { label: 'Analytics', href: '/home#analytics'},
+    { label: 'Billing', href: '/home#billing'},
+    { label: 'Wallet', href: '/home#wallet'},
+    { label: 'Logs', href: '/home#logs'},
+    { label: 'Settings', href: '/home#settings'}
   ];
 
   function handleWorkspaceChange(value: string) {
@@ -129,9 +129,6 @@
           aria-current={activeNav === item.label ? 'page' : undefined}
           onclick={() => (mobileNavOpen = false)}
         >
-          <span class="ns-nav__icon" aria-hidden="true">
-            {item.icon}
-          </span>
 
           <span>{item.label}</span>
 
