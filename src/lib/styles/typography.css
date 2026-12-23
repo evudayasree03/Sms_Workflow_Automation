@@ -1,0 +1,32 @@
+:root {
+  --font-sans: 'Geist', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --font-mono: 'Geist Mono', monospace;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-display: 48px;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.text-display {
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+}
