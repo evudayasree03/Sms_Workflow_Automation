@@ -1,7 +1,8 @@
 :root {
-  --font-sans: 'Geist', sans-serif;
-  --font-serif: 'Instrument Serif', serif;
-  --font-mono: 'Geist Mono', monospace;
+
+  --font-sans: "Geist", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --font-mono: "Geist Mono", monospace;
 
   --font-regular: 400;
   --font-medium: 500;
@@ -16,17 +17,80 @@
   --text-2xl: 24px;
   --text-3xl: 32px;
   --text-display: 48px;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
 }
 
 body {
   font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-regular);
+  line-height: var(--leading-normal);
+  color: var(--ink);
 }
 
-.text-display {
-  font-family: var(--font-serif);
-  font-size: var(--text-display);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+}
+
+h1 {
+  font-size: var(--text-3xl);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+h4 {
+  font-size: var(--text-lg);
+}
+
+.text-muted {
+  color: var(--ink-muted);
+}
+
+.text-small {
+  font-size: var(--text-sm);
+}
+
+.text-label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  letter-spacing: var(--tracking-wide);
 }
 
 .text-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-display {
+  font-size: var(--text-display);
+  font-weight: var(--font-semibold);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.text-serif {
+  font-family: var(--font-serif);
 }

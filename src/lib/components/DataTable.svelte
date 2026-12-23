@@ -1,251 +1,151 @@
-<script lang="ts" generics="T extends Record<string, unknown>">
+<script lang="ts">
   import type { Snippet } from 'svelte';
 
-  export interface Column<T> {
+  export interface Column {
     key: string;
     label: string;
-    sortable?: boolean;
-    mono?: boolean;
-    align?: 'left' | 'right' | 'center';
+    align?: 'left' | 'center' | 'right';
     width?: string;
-    cell?: Snippet<[T]>;
   }
 
-  interface Props<T> {
-    columns: Column<T>[];
-    rows: T[];
-    rowKey?: (row: T, index: number) => string | number;
-    pageSize?: number;
-    emptyText?: string;
-    rowActions?: Snippet<[T]>;
+  interface Props {
+    columns: Column[];
+    rows: Record<string, unknown>[];
+    emptyMessage?: string;
+    rowKey?: string;
+    striped?: boolean;
+    children?: Snippet<[{
+      row: Record<string, unknown>;
+      column: Column;
+      value: unknown;
+    }]>;
   }
 
   let {
     columns,
     rows,
-    rowKey = (_row, i) => i,
-    pageSize = 10,
-    emptyText = 'No records found.',
-    rowActions
-  }: Props<T> = $props();
-
-  let sortKey = $state<string | null>(null);
-  let sortDir = $state<'asc' | 'desc'>('asc');
-  let page = $state(1);
-
-  function toggleSort(key: string) {
-    if (sortKey === key) {
-      sortDir = sortDir === 'asc' ? 'desc' : 'asc';
-    } else {
-      sortKey = key;
-      sortDir = 'asc';
-    }
-    page = 1;
-  }
-
-  const sortedRows = $derived.by(() => {
-    if (!sortKey) return rows;
-    const key = sortKey;
-    const dir = sortDir === 'asc' ? 1 : -1;
-    return [...rows].sort((a, b) => {
-      const av = a[key];
-      const bv = b[key];
-      if (av == null && bv == null) return 0;
-      if (av == null) return 1;
-      if (bv == null) return -1;
-      if (typeof av === 'number' && typeof bv === 'number') {
-        return (av - bv) * dir;
-      }
-      return String(av).localeCompare(String(bv)) * dir;
-    });
-  });
-
-  const totalPages = $derived(Math.max(1, Math.ceil(sortedRows.length / pageSize)));
-  const pagedRows = $derived.by(() => {
-    const start = (page - 1) * pageSize;
-    return sortedRows.slice(start, start + pageSize);
-  });
+    emptyMessage = 'No records found.',
+    rowKey = 'id',
+    striped = false,
+    children
+  }: Props = $props();
 </script>
 
-<div class="ns-table-wrap">
-  <table class="ns-table">
+<div class="ns-table-wrapper">
+  <table class="ns-table" class:ns-table--striped={striped}>
     <thead>
       <tr>
-        {#each columns as col (col.key)}
+        {#each columns as column}
           <th
-            style:width={col.width}
-            style:text-align={col.align ?? 'left'}
-            aria-sort={sortKey === col.key
-              ? sortDir === 'asc'
-                ? 'ascending'
-                : 'descending'
-              : 'none'}
+            scope="col"
+            style:width={column.width}
+            class={`ns-table__heading ns-table__align--${column.align ?? 'left'}`}
           >
-            {#if col.sortable}
-              <button type="button" class="ns-sort-btn" onclick={() => toggleSort(col.key)}>
-                <span>{col.label}</span>
-                <span class="ns-sort-indicator" aria-hidden="true">
-                  {sortKey === col.key ? (sortDir === 'asc' ? '↑' : '↓') : '↕'}
-                </span>
-              </button>
-            {:else}
-              {col.label}
-            {/if}
+            {column.label}
           </th>
         {/each}
-        {#if rowActions}
-          <th style:text-align="right">Actions</th>
-        {/if}
       </tr>
     </thead>
+
     <tbody>
-      {#if pagedRows.length === 0}
+      {#each rows as row, index (row[rowKey] ?? index)}
         <tr>
-          <td colspan={columns.length + (rowActions ? 1 : 0)} class="ns-empty">
-            {emptyText}
-          </td>
+          {#each columns as column}
+            <td class={`ns-table__cell ns-table__align--${column.align ?? 'left'}`}>
+              {#if children}
+                {@render children({ row, column, value: row[column.key] })}
+              {:else}
+                {row[column.key] ?? '—'}
+              {/if}
+            </td>
+          {/each}
         </tr>
       {:else}
-        {#each pagedRows as row, i (rowKey(row, i))}
-          <tr>
-            {#each columns as col (col.key)}
-              <td
-                style:text-align={col.align ?? 'left'}
-                class:ns-mono={col.mono}
-              >
-                {#if col.cell}
-                  {@render col.cell(row)}
-                {:else}
-                  {String(row[col.key] ?? '—')}
-                {/if}
-              </td>
-            {/each}
-            {#if rowActions}
-              <td class="ns-actions">
-                {@render rowActions(row)}
-              </td>
-            {/if}
-          </tr>
-        {/each}
-      {/if}
+        <tr>
+          <td class="ns-table__empty" colspan={columns.length}>
+            {emptyMessage}
+          </td>
+        </tr>
+      {/each}
     </tbody>
   </table>
-
-  {#if sortedRows.length > pageSize}
-    <div class="ns-pagination">
-      <span class="ns-pagination__meta">
-        Page <strong class="ns-mono">{page}</strong> of <strong class="ns-mono">{totalPages}</strong>
-      </span>
-      <div class="ns-pagination__controls">
-        <button
-          type="button"
-          class="ns-page-btn"
-          disabled={page <= 1}
-          onclick={() => (page = Math.max(1, page - 1))}
-        >
-          Previous
-        </button>
-        <button
-          type="button"
-          class="ns-page-btn"
-          disabled={page >= totalPages}
-          onclick={() => (page = Math.min(totalPages, page + 1))}
-        >
-          Next
-        </button>
-      </div>
-    </div>
-  {/if}
 </div>
 
 <style>
-  .ns-table-wrap {
-    border-radius: 12px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface-100);
+  .ns-table-wrapper {
+    width: 100%;
     overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-100);
   }
 
   .ns-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    text-align: left;
+    font-size: var(--text-sm);
   }
 
-  th,
-  td {
-    padding: 12px 14px;
+  .ns-table__heading {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--surface-200);
+    color: var(--ink-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    letter-spacing: var(--tracking-wide);
+    white-space: nowrap;
+  }
+
+  .ns-table__cell {
+    padding: 15px 16px;
     border-bottom: 1px solid var(--line);
+    color: var(--ink);
     vertical-align: middle;
   }
 
-  th {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-muted);
-    background: var(--surface-200);
-    white-space: nowrap;
-  }
-
-  tbody tr:last-child td {
+  .ns-table tbody tr:last-child .ns-table__cell {
     border-bottom: 0;
   }
 
-  .ns-sort-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
+  .ns-table tbody tr {
+    transition: background var(--transition-fast);
   }
 
-  .ns-mono {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+  .ns-table tbody tr:hover {
+    background: var(--surface-200);
   }
 
-  .ns-empty {
+  .ns-table--striped tbody tr:nth-child(even) {
+    background: var(--surface-200);
+  }
+
+  .ns-table--striped tbody tr:hover {
+    background: var(--surface-200);
+  }
+
+  .ns-table__align--left {
+    text-align: left;
+  }
+
+  .ns-table__align--center {
     text-align: center;
-    color: var(--ink-muted);
-    padding: 28px 16px;
   }
 
-  .ns-actions {
+  .ns-table__align--right {
     text-align: right;
-    white-space: nowrap;
   }
 
-  .ns-pagination {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    font-size: 12px;
+  .ns-table__empty {
+    padding: 36px 16px;
     color: var(--ink-muted);
+    text-align: center;
   }
 
-  .ns-pagination__controls {
-    display: flex;
-    gap: 8px;
-  }
-
-  .ns-page-btn {
-    height: 30px;
-    padding: 0 10px;
-    border-radius: 6px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface-100);
-    color: var(--ink);
-    font-size: 12px;
-    cursor: pointer;
-  }
-
-  .ns-page-btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
+  @media (max-width: 640px) {
+    .ns-table {
+      min-width: 600px;
+    }
   }
 </style>

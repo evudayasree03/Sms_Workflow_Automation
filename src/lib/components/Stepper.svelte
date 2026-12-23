@@ -1,159 +1,215 @@
-
 <script lang="ts">
-  export interface StepItem {
-    id: string;
+  interface Step {
     label: string;
     description?: string;
   }
 
   interface Props {
-    steps: StepItem[];
-    currentIndex?: number;
-    onselect?: (index: number) => void;
+    steps: Step[];
+    currentStep: number;
+    orientation?: 'horizontal' | 'vertical';
   }
 
-  let { steps, currentIndex = 0, onselect }: Props = $props();
+  let {
+    steps,
+    currentStep,
+    orientation = 'horizontal'
+  }: Props = $props();
+
+  const getStatus = (index: number) => {
+    if (index < currentStep) return 'completed';
+    if (index === currentStep) return 'current';
+    return 'upcoming';
+  };
 </script>
 
-<nav class="ns-stepper" aria-label="Progress">
-  <ol class="ns-stepper__list">
-    {#each steps as step, index (step.id)}
-      {@const status =
-        index < currentIndex
-          ? 'complete'
-          : index === currentIndex
-            ? 'current'
-            : 'upcoming'}
+<nav
+  class={`ns-stepper ns-stepper--${orientation}`}
+  aria-label="Progress"
+>
+  {#each steps as step, index}
+    <div
+      class="ns-step"
+      class:ns-step--completed={getStatus(index) === 'completed'}
+      class:ns-step--current={getStatus(index) === 'current'}
+      class:ns-step--upcoming={getStatus(index) === 'upcoming'}
+      aria-current={getStatus(index) === 'current' ? 'step' : undefined}
+    >
+      <div class="ns-step__indicator">
+        {#if getStatus(index) === 'completed'}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="m5 12 4 4L19 6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        {:else}
+          <span>{index + 1}</span>
+        {/if}
+      </div>
 
-      <li class={`ns-stepper__item ns-stepper__item--${status}`}>
-        <button
-          type="button"
-          class="ns-stepper__btn"
-          aria-current={status === 'current' ? 'step' : undefined}
-          disabled={!onselect}
-          onclick={() => onselect?.(index)}
-        >
-          <span class="ns-stepper__index">
-            {status === 'complete'
-              ? '✓'
-              : String(index + 1).padStart(2, '0')}
+      <div class="ns-step__content">
+        <span class="ns-step__label">{step.label}</span>
+
+        {#if step.description}
+          <span class="ns-step__description">
+            {step.description}
           </span>
+        {/if}
+      </div>
 
-          <span class="ns-stepper__text">
-            <span class="ns-stepper__label">{step.label}</span>
-
-            {#if step.description}
-              <span class="ns-stepper__desc">
-                {step.description}
-              </span>
-            {/if}
-          </span>
-        </button>
-      </li>
-    {/each}
-  </ol>
+      {#if index < steps.length - 1}
+        <div class="ns-step__connector" aria-hidden="true"></div>
+      {/if}
+    </div>
+  {/each}
 </nav>
 
 <style>
   .ns-stepper {
-    width: 100%;
-  }
-
-  .ns-stepper__list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ns-stepper__item {
-    min-width: 0;
-  }
-
-  .ns-stepper__btn {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 10px;
     width: 100%;
-    min-height: 86px;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: var(--surface-100);
-    color: var(--ink-muted);
-    text-align: left;
-    cursor: default;
-    transition: border-color 150ms ease, background 150ms ease;
   }
 
-  .ns-stepper__item--current .ns-stepper__btn {
-    border-color: var(--primary);
-    color: var(--ink);
-    background: var(--surface-200);
+  .ns-stepper--horizontal {
+    flex-direction: row;
+    align-items: flex-start;
   }
 
-  .ns-stepper__item--complete .ns-stepper__btn {
-    border-color: var(--line-strong);
-    color: var(--ink);
+  .ns-stepper--vertical {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .ns-stepper__index {
-    display: inline-flex;
+  .ns-step {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .ns-stepper--horizontal .ns-step {
+    flex: 1;
+    align-items: center;
+  }
+
+  .ns-stepper--vertical .ns-step {
+    align-items: flex-start;
+    padding-bottom: 24px;
+  }
+
+  .ns-stepper--vertical .ns-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .ns-step__indicator {
+    z-index: 1;
+    display: flex;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
     border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface-100);
+    color: var(--ink-muted);
     font-family: var(--font-mono);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    flex-shrink: 0;
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
   }
 
-  .ns-stepper__item--current .ns-stepper__index {
-    background: var(--primary);
-    color: var(--bg);
+  .ns-step__indicator svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ns-step--completed .ns-step__indicator {
+    border-color: var(--success);
+    background: var(--success);
+    color: #ffffff;
+  }
+
+  .ns-step--current .ns-step__indicator {
     border-color: var(--primary);
+    background: var(--primary);
+    color: #ffffff;
   }
 
-  .ns-stepper__item--complete .ns-stepper__index {
-    color: var(--success, #4ade80);
-    border-color: var(--success, #4ade80);
-  }
-
-  .ns-stepper__text {
+  .ns-step__content {
     display: flex;
+    min-width: 0;
     flex-direction: column;
     gap: 3px;
-    min-width: 0;
   }
 
-  .ns-stepper__label {
-    font-size: 12px;
-    line-height: 1.4;
-    font-weight: 500;
-    overflow-wrap: anywhere;
+  .ns-step__label {
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
   }
 
-  .ns-stepper__desc {
-    font-size: 11px;
+  .ns-step--upcoming .ns-step__label {
     color: var(--ink-muted);
   }
 
-  @media (max-width: 360px) {
-    .ns-stepper__list {
-      grid-template-columns: 1fr;
+  .ns-step__description {
+    color: var(--ink-muted);
+    font-size: var(--text-xs);
+  }
+
+  .ns-step__connector {
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .ns-step--completed .ns-step__connector {
+    background: var(--success);
+  }
+
+  .ns-stepper--horizontal .ns-step__connector {
+    flex: 1;
+    margin: 0 12px;
+  }
+
+  .ns-stepper--vertical .ns-step__connector {
+    position: absolute;
+    top: 34px;
+    bottom: 4px;
+    left: 14px;
+    width: 1px;
+    height: auto;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .ns-stepper--horizontal {
+      gap: 8px;
     }
 
-    .ns-stepper__btn {
-      min-height: 65px;
-      flex-direction: row;
-      align-items: center;
+    .ns-stepper--horizontal .ns-step {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .ns-stepper--horizontal .ns-step__connector {
+      position: absolute;
+      top: 15px;
+      left: 38px;
+      width: calc(100% - 42px);
+      margin: 0;
+    }
+
+    .ns-step__description {
+      display: none;
     }
   }
 </style>
