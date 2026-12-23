@@ -1,3 +1,4 @@
+
 <script lang="ts">
   interface Tab {
     label: string;
@@ -44,6 +45,7 @@
       aria-selected={activeTab === tab.value}
       aria-controls={`panel-${tab.value}`}
       id={`tab-${tab.value}`}
+      tabindex={activeTab === tab.value ? 0 : -1}
       disabled={tab.disabled}
       onclick={() => selectTab(tab.value)}
     >

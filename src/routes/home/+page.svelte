@@ -1,47 +1,46 @@
+
 <script lang="ts">
   import AppShell from '#lib/components/AppShell.svelte';
   import StatCard from '#lib/components/StatCard.svelte';
-  import DataTable, { type Column } from '#lib/components/DataTable.svelte';
-  import ChannelTag from '#lib/components/ChannelTag.svelte';
-  import Tabs, { type TabItem } from '#lib/components/Tabs.svelte';
-  import Button from '#lib/components/Button.svelte';
+  import DataTable from '#lib/components/DataTable.svelte';
+  import Tabs from '#lib/components/Tabs.svelte';
 
   let mode = $state<'Dev' | 'Production'>('Dev');
   let activeTab = $state('overview');
 
-  const tabs: TabItem[] = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'logs', label: 'Recent Logs', count: 3 }
+  const tabs = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'logs', label: 'Recent Logs', count: 3 }
   ];
 
-  interface LogRow extends Record<string, unknown> {
-    id: string;
-    channel: 'SMS' | 'WhatsApp' | 'Email';
-    recipient: string;
-    status: string;
-  }
-
-  const columns: Column<LogRow>[] = [
-    { key: 'id', label: 'Message ID', mono: true, sortable: true },
+  const rows = [
     {
-      key: 'channel',
-      label: 'Channel',
-      cell: channelCell
+      id: 'msg_23A',
+      channel: 'SMS',
+      recipient: '+91 8974563215',
+      status: 'Delivered'
     },
-    { key: 'recipient', label: 'Recipient', mono: true },
-    { key: 'status', label: 'Status', sortable: true }
+    {
+      id: 'msg_23B',
+      channel: 'WhatsApp',
+      recipient: '+91 9876543210',
+      status: 'Pending'
+    },
+    {
+      id: 'msg_23C',
+      channel: 'Email',
+      recipient: 'ops@zudio.example',
+      status: 'Scheduled'
+    }
   ];
 
-  const rows: LogRow[] = [
-    { id: 'msg_23A', channel: 'SMS', recipient: '+91 8974563215', status: 'Delivered' },
-    { id: 'msg_23B', channel: 'WhatsApp', recipient: '+91 9876543210', status: 'Pending' },
-    { id: 'msg_23C', channel: 'Email', recipient: 'ops@zudio.example', status: 'Scheduled' }
+  const columns = [
+    { key: 'id', label: 'Message ID' },
+    { key: 'channel', label: 'Channel' },
+    { key: 'recipient', label: 'Recipient' },
+    { key: 'status', label: 'Status' }
   ];
 </script>
-
-{#snippet channelCell(row: LogRow)}
-  <ChannelTag channel={row.channel} size="sm" />
-{/snippet}
 
 <AppShell
   bind:mode
@@ -63,8 +62,7 @@
     </div>
 
     <a class="banner-action" href="/test-message">
-      Send a test message
-      <span aria-hidden="true">→</span>
+      Send a test message →
     </a>
   </section>
 
@@ -72,7 +70,7 @@
     <a class="tile" href="/dlt/verify">
       <div class="tile-heading">
         <strong>Continue with PE ID</strong>
-        <span class="tile-arrow" aria-hidden="true">→</span>
+        <span class="tile-arrow">→</span>
       </div>
       <span>Complete registration and verify your DLT details.</span>
     </a>
@@ -80,14 +78,18 @@
     <a class="tile" href="/dlt/guide">
       <div class="tile-heading">
         <strong>New to DLT?</strong>
-        <span class="tile-arrow" aria-hidden="true">→</span>
+        <span class="tile-arrow">→</span>
       </div>
       <span>Learn how to get registered and start messaging.</span>
     </a>
   </section>
 
   <div class="tabs-wrap">
-    <Tabs bind:value={activeTab} {tabs} />
+    <Tabs
+      {tabs}
+      bind:activeTab
+      variant="underline"
+    />
   </div>
 
   {#if activeTab === 'overview'}
@@ -97,18 +99,43 @@
       <StatCard label="Campaigns Scheduled" value={0} />
       <StatCard label="Wallet" value="10,550" footnote="Add Funds" />
     </section>
-  {:else}
-    <section class="logs-section" aria-label="Recent message logs">
-      <DataTable {columns} {rows} rowKey={(r) => r.id} />
+
+    <section class="records-section">
+      <div class="section-heading">
+        <h2>Recent Messages</h2>
+        <button
+          class="view-all"
+          type="button"
+          onclick={() => (activeTab = 'logs')}
+        >
+          View all →
+        </button>
+      </div>
+
+      <DataTable
+        {columns}
+        {rows}
+        emptyMessage="No messages available."
+      />
+    </section>
+
+  {:else if activeTab === 'logs'}
+    <section class="records-section">
+      <div class="section-heading">
+        <h2>Recent Message Logs</h2>
+      </div>
+
+      <DataTable
+        {columns}
+        {rows}
+        emptyMessage="No message logs available."
+      />
     </section>
   {/if}
 </AppShell>
 
 <style>
   .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     margin-bottom: 20px;
   }
 
@@ -125,7 +152,6 @@
     font-size: var(--text-sm);
   }
 
-  
   .banner {
     display: flex;
     justify-content: space-between;
@@ -133,14 +159,9 @@
     gap: 20px;
     padding: 24px;
     margin-bottom: 20px;
-    background: #101010;
-    border: 1px solid #383838;
+    background: var(--surface-100);
+    border: 1px solid var(--line-strong);
     border-radius: 10px;
-    transition: border-color 150ms ease;
-  }
-
-  .banner:hover {
-    border-color: #505050;
   }
 
   .banner-content {
@@ -172,7 +193,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
     min-height: 40px;
     padding: 0 16px;
     border-radius: 6px;
@@ -182,11 +202,6 @@
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
     white-space: nowrap;
-    transition: opacity 120ms ease;
-  }
-
-  .banner-action:hover {
-    opacity: 0.9;
   }
 
   .grid-2 {
@@ -203,27 +218,16 @@
     min-width: 0;
     min-height: 110px;
     padding: 20px;
-    background: #101010;
-    border: 1px solid #383838;
+    background: var(--surface-100);
+    border: 1px solid var(--line-strong);
     border-radius: 10px;
-    color: #F2EFEA;
+    color: var(--ink);
     text-decoration: none;
-    transition:
-      border-color 150ms ease,
-      background 150ms ease,
-      transform 150ms ease;
   }
 
   .tile:hover {
-    background: #151515;
+    background: var(--surface-200);
     border-color: var(--primary);
-    transform: translateY(-2px);
-  }
-
-  .tile:focus-visible,
-  .banner-action:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
   }
 
   .tile-heading {
@@ -234,13 +238,13 @@
   }
 
   .tile strong {
-    color: #F2EFEA;
+    color: var(--ink);
     font-size: var(--text-base);
     font-weight: var(--font-semibold);
   }
 
   .tile span {
-    color: #999999;
+    color: var(--ink-muted);
     font-size: var(--text-sm);
     line-height: 1.5;
   }
@@ -251,7 +255,7 @@
   }
 
   .tabs-wrap {
-    margin-bottom: 16px;
+    margin-bottom: 20px;
   }
 
   .stats {
@@ -260,9 +264,33 @@
     gap: 16px;
   }
 
-  .logs-section {
+  .records-section {
     width: 100%;
     min-width: 0;
+    margin-top: 24px;
+  }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+  }
+
+  .view-all {
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
   }
 
   @media (max-width: 900px) {
@@ -277,9 +305,11 @@
       flex-direction: column;
       padding: 18px;
     }
+
     .banner-action {
       width: 100%;
     }
+
     .grid-2 {
       grid-template-columns: 1fr;
     }
