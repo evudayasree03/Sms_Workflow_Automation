@@ -27,7 +27,7 @@
 
   const navItems = [
     { label: 'Home', href: '/home'},
-    { label: 'Campaigns', href: '/home#campaigns'},
+    { label: 'Campaigns', href: '/campaign'},
     { label: 'APIs', href: '/home#apis'},
     { label: 'Contacts', href: '/home#contacts'},
     { label: 'Channels', href: '/test-message'},

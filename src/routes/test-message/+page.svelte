@@ -23,16 +23,17 @@
         <textarea rows="5" bind:value={message}></textarea>
       </label>
       <button class="btn-primary" type="submit">Send message</button>
+      
       {#if sent}
         <p class="status">Demo message queued for {recipient}.</p>
       {/if}
     </form>
 
-    <aside class="preview">
+    <div class="preview">
       <div class="preview-header">Message Preview</div>
       <div class="sender">{senderId}</div>
       <p class="bubble">{message}</p>
-    </aside>
+    </div>
   </div>
 </AppShell>
 

@@ -1,3 +1,4 @@
+
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
@@ -38,16 +39,21 @@
   }: Props = $props();
 
   const uid = `ns-input-${Math.random().toString(36).slice(2, 9)}`;
-  const hasError = $derived(Boolean(error && error.trim().length > 0));
+
+  const hasError = $derived(Boolean(error?.trim()));
+
   const describedBy = $derived(
-    hasError ? `${uid}-error` : helperText ? `${uid}-helper` : undefined
+    [
+      hasError ? `${uid}-error` : undefined,
+      helperText ? `${uid}-helper` : undefined
+    ].filter(Boolean).join(' ') || undefined
   );
 </script>
 
 <div class="ns-field" class:ns-field--disabled={disabled}>
   {#if label}
     <label class="ns-label" for={uid}>
-      <span>{label}</span>
+      {label}
       {#if required}
         <span class="ns-required" aria-hidden="true">*</span>
       {/if}
@@ -56,7 +62,9 @@
 
   <div class="ns-input-wrap" class:ns-input-wrap--error={hasError}>
     {#if prefix}
-      <span class="ns-affix ns-affix--prefix">{@render prefix()}</span>
+      <span class="ns-affix ns-affix--prefix">
+        {@render prefix()}
+      </span>
     {/if}
 
     <input
@@ -73,18 +81,27 @@
       aria-describedby={describedBy}
       class="ns-input"
       class:ns-input--mono={mono}
-      oninput={(e) => onchange?.((e.currentTarget as HTMLInputElement).value)}
+      oninput={(event) =>
+        onchange?.((event.currentTarget as HTMLInputElement).value)}
     />
 
     {#if suffix}
-      <span class="ns-affix ns-affix--suffix">{@render suffix()}</span>
+      <span class="ns-affix ns-affix--suffix">
+        {@render suffix()}
+      </span>
     {/if}
   </div>
 
   {#if hasError}
-    <p id="{uid}-error" class="ns-error" role="alert">{error}</p>
-  {:else if helperText}
-    <p id="{uid}-helper" class="ns-helper">{helperText}</p>
+    <p id={`${uid}-error`} class="ns-error" role="alert">
+      {error}
+    </p>
+  {/if}
+
+  {#if helperText}
+    <p id={`${uid}-helper`} class="ns-helper">
+      {helperText}
+    </p>
   {/if}
 </div>
 
@@ -104,56 +121,53 @@
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    font-family: var(--font-sans);
-    font-size: 13px;
-    font-weight: 500;
     color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
   }
 
   .ns-required {
-    color: var(--danger, #ff6369);
+    color: var(--danger);
   }
 
   .ns-input-wrap {
-  display: flex;
-  align-items: center;
-  min-height: 42px;
-  width: 100%;
-  border: 1px solid var(--line-strong, #737373);
-  border-radius: 6px;
-  background: var(--surface-100, #ffffff);
-  transition:
-    border-color 120ms ease,
-    box-shadow 120ms ease;
-  overflow: hidden;
-}
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 42px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface-100);
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
 
-.ns-input-wrap:focus-within {
-  border-color: var(--primary, #ff5b1f);
-  box-shadow: 0 0 0 2px
-  color-mix(in srgb, var(--primary, #ff5b1f) 15%, transparent);
-}
-
-.ns-input-wrap--error {
-  border-color: var(--danger, #ff6369);
-}
+  .ns-input-wrap:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px
+      color-mix(in srgb, var(--primary) 15%, transparent);
+  }
 
   .ns-input-wrap--error {
-    border-color: var(--danger, #ff6369);
+    border-color: var(--danger);
   }
 
   .ns-input {
-  flex: 1;
-  min-width: 0;
-  height: 40px;
-  padding: 0 12px;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--ink, #111111);
-  font-family: var(--font-sans, sans-serif);
-  font-size: 14px;
-}
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+  }
 
   .ns-input--mono {
     font-family: var(--font-mono);
@@ -161,34 +175,37 @@
   }
 
   .ns-input::placeholder {
-  color: var(--ink-muted, #777777);
-  opacity: 1;
-}
+    color: var(--ink-muted);
+    opacity: 1;
+  }
 
   .ns-affix {
     display: inline-flex;
     align-items: center;
     padding: 0 10px;
     color: var(--ink-muted);
-    font-size: 13px;
+    font-size: var(--text-sm);
     white-space: nowrap;
   }
 
   .ns-affix--prefix {
+    align-self: stretch;
     border-right: 1px solid var(--line);
-    height: 100%;
     background: var(--surface-200);
   }
 
-  .ns-helper {
+  .ns-helper,
+  .ns-error {
     margin: 0;
-    font-size: 12px;
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+  }
+
+  .ns-helper {
     color: var(--ink-muted);
   }
 
   .ns-error {
-    margin: 0;
-    font-size: 12px;
-    color: var(--danger, #ff6369);
+    color: var(--danger);
   }
 </style>
