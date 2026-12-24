@@ -1,0 +1,110 @@
+:root {
+	font-family: var(--font-sans);
+	font-size: 14px;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	background: var(--bg);
+	color: var(--ink);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	min-width: 320px;
+	min-height: 100%;
+	background: var(--bg);
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	font-size: 14px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1 {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+	-webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+button:not(:disabled) {
+	transition:
+		background-color 120ms ease,
+		border-color 120ms ease,
+		color 120ms ease,
+		filter 120ms ease;
+}
+
+.btn-primary:hover {
+	filter: brightness(0.9);
+}
+
+.btn-secondary:hover,
+.back-link:hover,
+.meta-row a:hover {
+	background-color: var(--surface-200);
+	color: var(--ink);
+}
+
+.auth-card h1,
+.box h1 {
+	font-family: var(--font-display);
+	font-size: 32px;
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+}
+
+::selection {
+	background: var(--primary);
+	color: var(--primary-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

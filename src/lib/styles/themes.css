@@ -1,0 +1,74 @@
+@plugin "daisyui/theme" {
+    name: "dark";
+    default: true;
+    color-scheme: dark;
+
+    --color-base-100: #000000;
+    --color-base-200: #111111;
+    --color-base-300: #1A1A1A;
+    --color-base-content: #EDEDED;
+
+    --color-primary: #FFFFFF;
+    --color-primary-content: #000000;
+
+    --color-secondary: #1A1A1A;
+    --color-secondary-content: #EDEDED;
+
+    --color-accent: #FF5B1F;
+    --color-accent-content: #000000;
+
+    --color-success: #4ADE80;
+    --color-success-content: #000000;
+
+    --color-warning: #F5B83D;
+    --color-warning-content: #000000;
+
+    --color-error: #FF6369;
+    --color-error-content: #000000;
+
+    --color-info: #60A5FA;
+    --color-info-content: #000000;
+
+    --radius-selector: 0.375rem;
+    --radius-field: 0.375rem;
+    --radius-box: 0.75rem;
+
+    --border: 1px;
+}
+
+@plugin "daisyui/theme" {
+    name: "light";
+    color-scheme: light;
+
+    --color-base-100: #FFFFFF;
+    --color-base-200: #FFFFFF;
+    --color-base-300: #F5F5F5;
+    --color-base-content: #0A0A0A;
+
+    --color-primary: #0A0A0A;
+    --color-primary-content: #FFFFFF;
+
+    --color-secondary: #F5F5F5;
+    --color-secondary-content: #0A0A0A;
+
+    --color-accent: #E5450C;
+    --color-accent-content: #FFFFFF;
+
+    --color-success: #15803D;
+    --color-success-content: #FFFFFF;
+
+    --color-warning: #A15C07;
+    --color-warning-content: #FFFFFF;
+
+    --color-error: #D92D20;
+    --color-error-content: #FFFFFF;
+
+    --color-info: #1D5FD8;
+    --color-info-content: #FFFFFF;
+
+    --radius-selector: 0.375rem;
+    --radius-field: 0.375rem;
+    --radius-box: 0.75rem;
+
+    --border: 1px;
+}
