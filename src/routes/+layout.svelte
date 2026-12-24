@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" type="image/svg+xml" sizes="any" href={favicon} />
 	<meta name="theme-color" content="#000000" />
 </svelte:head>
 

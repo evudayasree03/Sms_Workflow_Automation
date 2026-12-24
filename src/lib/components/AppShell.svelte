@@ -1,5 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import BrandLogo from '#lib/components/BrandLogo.svelte';
+  import SelectMenu from '#lib/components/SelectMenu.svelte';
 
   interface Props {
     workspace?: string;
@@ -36,36 +38,36 @@
     { label: 'Logs', href: '/home#logs' },
     { label: 'Settings', href: '/home#settings' }
   ];
+  const workspaceOptions = $derived(workspaces.map((name) => ({ value: name, label: name })));
+  const modeOptions: { value: 'Dev' | 'Production'; label: string }[] = [
+    { value: 'Dev', label: 'Dev' },
+    { value: 'Production', label: 'Production' }
+  ];
 </script>
 
 <div class="ns-shell">
   <aside class="ns-sidebar" aria-label="Workspace navigation">
-    <div class="ns-brand">NitroStack</div>
+    <BrandLogo size="small" />
 
-    <label class="ns-sidebar-label">
-      Workspace
-      <select
-        class="ns-select"
+    <div class="ns-sidebar-label">
+      <span id="workspace-label">Workspace</span>
+      <SelectMenu
+        options={workspaceOptions}
         value={workspace}
-        onchange={(e) => onworkspacechange?.((e.currentTarget as HTMLSelectElement).value)}
-      >
-        {#each workspaces as ws}
-          <option value={ws}>{ws}</option>
-        {/each}
-      </select>
-    </label>
+        ariaLabelledBy="workspace-label"
+        onchange={onworkspacechange}
+      />
+    </div>
 
-    <label class="ns-sidebar-label">
-      Mode
-      <select
-        class="ns-select"
+    <div class="ns-sidebar-label">
+      <span id="mode-label">Mode</span>
+      <SelectMenu
+        options={modeOptions}
         bind:value={mode}
-        onchange={() => onmodechange?.(mode)}
-      >
-        <option value="Dev">Dev</option>
-        <option value="Production">Production</option>
-      </select>
-    </label>
+        ariaLabelledBy="mode-label"
+        onchange={onmodechange}
+      />
+    </div>
 
     <nav class="ns-nav">
       {#each navItems as item}
@@ -111,28 +113,12 @@
     background: var(--bg-subtle);
   }
 
-  .ns-brand {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
   .ns-sidebar-label {
     display: flex;
     flex-direction: column;
     gap: 6px;
     font-size: 12px;
     color: var(--ink-muted);
-  }
-
-  .ns-select {
-    height: 34px;
-    padding: 0 10px;
-    border-radius: 6px;
-    border: 1px solid var(--line-strong);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 13px;
   }
 
   .ns-nav {

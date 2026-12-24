@@ -1,5 +1,6 @@
 <script lang="ts">
   import Button from '#lib/components/Button.svelte';
+  import BrandLogo from '#lib/components/BrandLogo.svelte';
 
   let theme = $state('dark');
 
@@ -19,7 +20,7 @@
 <div class="min-h-screen bg-base-100 text-base-content p-8">
 
     <h1 class="text-3xl font-bold">
-        NitroStack
+        <BrandLogo size="large" />
     </h1>
 
     <div class="mt-6 flex gap-4">

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import Button from '#lib/components/Button.svelte';
+  import BrandLogo from '#lib/components/BrandLogo.svelte';
   import Input from '#lib/components/Input.svelte';
   import Stepper, { type StepItem } from '#lib/components/Stepper.svelte';
 
@@ -25,7 +26,7 @@
 
 <main class="page">
   <div class="card">
-    <p class="brand">NitroStack</p>
+    <BrandLogo size="large" />
     <h1>Organisation Information</h1>
     <Stepper {steps} currentIndex={1} />
     <form class="form" onsubmit={createAccount}>
@@ -44,7 +45,6 @@
 <style>
   .page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); }
   .card { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-100); }
-  .brand { margin: 0; font-weight: 600; }
   h1 { margin: 0; font-size: 22px; }
   .form { display: flex; flex-direction: column; gap: 14px; }
 </style>

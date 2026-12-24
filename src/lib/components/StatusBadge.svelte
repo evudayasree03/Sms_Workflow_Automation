@@ -11,17 +11,20 @@
 		delivered: 'success',
 		active: 'success',
 		approved: 'success',
+		tested: 'success',
 		failed: 'danger',
 		suspended: 'danger',
 		revoked: 'danger',
+		disabled: 'danger',
 		pending: 'warning',
 		paused: 'warning',
 		'low balance': 'warning',
+		submitted: 'warning',
 		scheduled: 'info',
 		running: 'info'
 	};
 
-	const tone = $derived(tones[status.toLowerCase()] ?? 'neutral');
+	const tone = $derived(tones[status.toLowerCase()] ?? 'info');
 </script>
 
 <span class={`status-badge status-badge--${tone}`}>
@@ -31,10 +34,14 @@
 
 <style>
 	.status-badge {
+		--badge-tone: var(--info);
 		display: inline-flex;
 		align-items: center;
 		gap: 7px;
-		color: var(--ink-muted);
+		padding: 5px 9px;
+		border-radius: 6px;
+		background: color-mix(in srgb, var(--badge-tone) 10%, var(--surface-100));
+		color: var(--badge-tone);
 		font-size: 12px;
 		font-weight: 500;
 		line-height: 1;
@@ -42,19 +49,19 @@
 	}
 
 	.status-badge--success {
-		color: var(--success);
+		--badge-tone: var(--success);
 	}
 
 	.status-badge--danger {
-		color: var(--danger);
+		--badge-tone: var(--danger);
 	}
 
 	.status-badge--warning {
-		color: var(--warning);
+		--badge-tone: var(--warning);
 	}
 
 	.status-badge--info {
-		color: var(--info);
+		--badge-tone: var(--info);
 	}
 
 	.status-badge__dot {

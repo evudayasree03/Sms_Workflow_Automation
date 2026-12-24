@@ -1,5 +1,6 @@
 <script lang="ts">
   import Button from '#lib/components/Button.svelte';
+  import BrandLogo from '#lib/components/BrandLogo.svelte';
   import Input from '#lib/components/Input.svelte';
 
   let email = $state('');
@@ -8,7 +9,7 @@
 
 <main class="auth-page">
   <div class="auth-card">
-    <p class="brand">NitroStack</p>
+    <BrandLogo size="large" />
     <h1>Reset your password</h1>
 
     {#if submitted}
@@ -30,7 +31,6 @@
 <style>
   .auth-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); }
   .auth-card { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-100); }
-  .brand { margin: 0; font-weight: 600; }
   h1 { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
   .form { display: flex; flex-direction: column; gap: 14px; }
   .status { margin: 0; color: var(--ink-muted); line-height: 1.5; }
