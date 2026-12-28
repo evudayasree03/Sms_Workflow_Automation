@@ -11,7 +11,6 @@
 
 	interface TemplateRow extends Record<string, unknown> {
 		id: string;
-		serial: number;
 		name: string;
 		templateId: string;
 		senderIds: string;
@@ -41,7 +40,6 @@
 	let templates = $state<TemplateRow[]>([
 		{
 			id: 'promo-1',
-			serial: 1,
 			name: 'Promo1',
 			templateId: '120001312323131',
 			senderIds: 'SWFTBM',
@@ -51,7 +49,6 @@
 		},
 		{
 			id: 'promo-2',
-			serial: 2,
 			name: 'Promo2',
 			templateId: '120001312212131',
 			senderIds: 'SWFTBM',
@@ -61,7 +58,6 @@
 		},
 		{
 			id: 'promo-3',
-			serial: 3,
 			name: 'Promo3',
 			templateId: '120001313232131',
 			senderIds: 'SWFTBM',
@@ -71,7 +67,6 @@
 		},
 		{
 			id: 'promo-4',
-			serial: 4,
 			name: 'Promo4',
 			templateId: '120001312252231',
 			senderIds: 'SWFTBM',
@@ -81,7 +76,6 @@
 		},
 		{
 			id: 'promo-5',
-			serial: 5,
 			name: 'Promo5',
 			templateId: '120001333232323',
 			senderIds: 'SWFTBM',
@@ -91,7 +85,6 @@
 		},
 		{
 			id: 'promo-6',
-			serial: 6,
 			name: 'Promo6',
 			templateId: '120001113232323',
 			senderIds: 'SWFTBM',
@@ -105,7 +98,6 @@
 		templates.filter((template) => template.channel === activeChannel)
 	);
 	const columns: Column<TemplateRow>[] = [
-		{ key: 'serial', label: 'S.No', width: '64px' },
 		{ key: 'name', label: 'Template Name' },
 		{ key: 'templateId', label: 'Template ID', mono: true },
 		{ key: 'senderIds', label: 'Sender IDs' },
@@ -142,12 +134,10 @@
 
 	function submitTemplate(event: SubmitEvent) {
 		event.preventDefault();
-		const serial = Math.max(0, ...templates.map((template) => template.serial)) + 1;
 		templates = [
 			...templates,
 			{
-				id: `template-${serial}`,
-				serial,
+				id: crypto.randomUUID(),
 				name: templateName.trim(),
 				templateId: templateId.trim(),
 				senderIds: selectedSenderIds.join(', ') || '—',
@@ -498,7 +488,7 @@
 		border: 0;
 	}
 	.field-label {
-		font-size: 13px;
+		font-size: 12px;
 		font-weight: 500;
 		color: var(--ink);
 	}

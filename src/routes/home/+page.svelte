@@ -1,5 +1,6 @@
 <script lang="ts">
 	import AppShell from '#lib/components/AppShell.svelte';
+	import LinkButton from '#lib/components/LinkButton.svelte';
 	import StatCard from '#lib/components/StatCard.svelte';
 	import DataTable, { type Column } from '#lib/components/DataTable.svelte';
 	import ChannelTag from '#lib/components/ChannelTag.svelte';
@@ -57,7 +58,7 @@
 			<h2>Send a test message</h2>
 			<p>Messaging workflow without DLT registration</p>
 		</div>
-		<a class="btn-primary" href="/test-message">Send a Test message</a>
+		<LinkButton class="home-cta" size="sm" href="/test-message">Send a Test message</LinkButton>
 	</section>
 
 	<section class="grid-2">
@@ -149,17 +150,10 @@
 		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 		gap: 16px;
 	}
-	.btn-primary {
-		display: inline-flex;
-		align-items: center;
+	:global(.home-cta) {
 		height: 36px;
 		padding: 0 14px;
-		border-radius: 6px;
-		background: var(--primary);
-		color: var(--bg);
-		text-decoration: none;
 		font-size: 13px;
-		font-weight: 500;
 		white-space: nowrap;
 	}
 </style>

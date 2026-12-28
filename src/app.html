@@ -5,7 +5,11 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
 		<script>
-			const savedTheme = localStorage.getItem('nitrostack-theme');
+			const accountEmail = localStorage.getItem('nitrostack-account-email')?.trim().toLowerCase();
+			const themeKey = accountEmail
+				? `nitrostack-theme:${encodeURIComponent(accountEmail)}`
+				: 'nitrostack-theme';
+			const savedTheme = localStorage.getItem(themeKey);
 			const preferredTheme = window.matchMedia('(prefers-color-scheme: light)').matches
 				? 'light'
 				: 'dark';

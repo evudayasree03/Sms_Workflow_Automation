@@ -1,13 +1,20 @@
 <script lang="ts">
 	import Button from '#lib/components/Button.svelte';
+	import {
+		ACCOUNT_CHANGE_EVENT,
+		preferredSystemTheme,
+		readSavedTheme,
+		saveTheme,
+		type Theme
+	} from '../theme';
 	import { onMount } from 'svelte';
 
-	let theme = $state<'dark' | 'light'>('dark');
+	let theme = $state<Theme>('dark');
 
-	function applyTheme(nextTheme: 'dark' | 'light') {
+	function applyTheme(nextTheme: Theme, persist = true) {
 		theme = nextTheme;
 		document.documentElement.dataset.theme = nextTheme;
-		localStorage.setItem('nitrostack-theme', nextTheme);
+		if (persist) saveTheme(nextTheme);
 	}
 
 	function toggleTheme() {
@@ -15,15 +22,14 @@
 	}
 
 	onMount(() => {
-		const savedTheme = localStorage.getItem('nitrostack-theme');
-		const preferredTheme = window.matchMedia('(prefers-color-scheme: light)').matches
-			? 'light'
-			: 'dark';
-		const initialTheme =
-			savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : preferredTheme;
+		const syncThemeForAccount = () => {
+			applyTheme(readSavedTheme() ?? preferredSystemTheme(), false);
+		};
 
-		theme = initialTheme;
-		document.documentElement.dataset.theme = initialTheme;
+		syncThemeForAccount();
+		window.addEventListener(ACCOUNT_CHANGE_EVENT, syncThemeForAccount);
+
+		return () => window.removeEventListener(ACCOUNT_CHANGE_EVENT, syncThemeForAccount);
 	});
 </script>
 

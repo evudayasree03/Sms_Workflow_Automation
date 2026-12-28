@@ -141,7 +141,7 @@
 		display: flex;
 		gap: 8px;
 		align-items: center;
-		font-size: 13px;
+		font-size: 12px;
 		color: var(--ink-muted);
 	}
 	.multi-select-field {
@@ -150,7 +150,7 @@
 		gap: 6px;
 	}
 	.field-label {
-		font-size: 13px;
+		font-size: 12px;
 		font-weight: 500;
 		color: var(--ink);
 	}

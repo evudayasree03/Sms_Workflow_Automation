@@ -36,6 +36,30 @@ h1 {
 	letter-spacing: -0.02em;
 }
 
+.ns-brand {
+	margin: 0;
+	font-weight: 600;
+}
+
+.ns-heading-sm {
+	margin: 0;
+	font-size: 22px;
+}
+
+.ns-heading-md {
+	margin: 0;
+	font-size: 24px;
+}
+
+.ns-display-heading {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 32px;
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
 button,
 input,
 select,
@@ -73,24 +97,10 @@ button:not(:disabled) {
 		filter 120ms ease;
 }
 
-.btn-primary:hover {
-	filter: brightness(0.9);
-}
-
-.btn-secondary:hover,
 .back-link:hover,
 .meta-row a:hover {
 	background-color: var(--surface-200);
 	color: var(--ink);
-}
-
-.auth-card h1,
-.box h1 {
-	font-family: var(--font-display);
-	font-size: 32px;
-	font-weight: 400;
-	letter-spacing: -0.02em;
-	line-height: 1.1;
 }
 
 ::selection {
@@ -106,5 +116,23 @@ button:not(:disabled) {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
+	}
+}
+
+@media (pointer: coarse) {
+	button,
+	.back-link,
+	.continue-link {
+		min-height: 44px;
+	}
+
+	.meta-row a {
+		display: inline-flex;
+		min-height: 44px;
+		align-items: center;
+	}
+
+	.check {
+		min-height: 44px;
 	}
 }

@@ -10,3 +10,32 @@
 @import './lib/styles/tokens.css';
 @import './lib/styles/themes.css';
 @import './lib/styles/global.css';
+@import './lib/styles/components.css';
+
+@theme inline {
+	--color-canvas: var(--bg);
+	--color-canvas-subtle: var(--bg-subtle);
+	--color-surface: var(--surface-100);
+	--color-surface-raised: var(--surface-200);
+	--color-border: var(--line);
+	--color-border-strong: var(--line-strong);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--ink-muted);
+	--color-brand: var(--ignition);
+	--color-brand-ink: var(--ignition-ink);
+	--color-success: var(--success);
+	--color-danger: var(--danger);
+	--color-danger-ink: var(--danger-ink);
+	--color-warning: var(--warning);
+	--color-info: var(--info);
+	--font-display: 'Instrument Serif', Georgia, serif;
+	--font-sans: 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
+	--font-mono: 'Geist Mono Variable', 'SFMono-Regular', Consolas, monospace;
+	--font-weight-normal: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--spacing: 4px;
+	--radius-control: 6px;
+	--radius-card: 12px;
+	--radius-panel: 16px;
+}
