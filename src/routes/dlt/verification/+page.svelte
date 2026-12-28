@@ -27,6 +27,7 @@
     <Button type="submit" fullWidth>Submit for Verification</Button>
     {#if submitted}
       <p class="status">Verification document submitted for review.</p>
+      <a class="continue-link" href="/templates">Continue to Templates</a>
     {/if}
   </form>
 </AppShell>
@@ -37,4 +38,6 @@
   .upload { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 12px; border: 1px dashed var(--line-strong); background: var(--surface-100); font-size: 13px; color: var(--ink-muted); }
   .file-name { font-family: var(--font-mono); color: var(--ink); }
   .status { margin: 0; font-size: 13px; color: var(--success, #4ade80); }
+  .continue-link { align-self: flex-start; color: var(--primary); font-size: 13px; text-decoration: none; }
+  .continue-link:hover { text-decoration: underline; }
 </style>
