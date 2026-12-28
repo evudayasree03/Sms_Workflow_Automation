@@ -25,7 +25,14 @@
       </label>
       <Button type="submit" fullWidth>Send message</Button>
       {#if sent}
-        <p class="status">Demo message queued for {recipient}.</p>
+        <section class="sent-card" role="status" aria-live="polite">
+          <div class="sent-card-header">
+            <span class="sent-indicator" aria-hidden="true"></span>
+            <h2>Message sent successfully</h2>
+          </div>
+          <p class="sent-recipient">To: <span>{recipient}</span></p>
+          <p class="sent-message">{message}</p>
+        </section>
       {/if}
     </form>
 
@@ -48,6 +55,12 @@
   .preview-header { font-size: 12px; color: var(--ink-muted); margin-bottom: 10px; }
   .sender { font-family: var(--font-mono); font-size: 12px; margin-bottom: 8px; }
   .bubble { margin: 0; padding: 12px; border-radius: 8px; background: var(--surface-200); font-size: 13px; line-height: 1.5; }
-  .status { margin: 0; font-size: 13px; color: var(--success, #4ade80); }
+  .sent-card { padding: 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-100); }
+  .sent-card-header { display: flex; align-items: center; gap: 8px; }
+  .sent-card-header h2 { margin: 0; font-size: 15px; }
+  .sent-indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--success, #4ade80); }
+  .sent-recipient { margin: 12px 0 8px; color: var(--ink-muted); font-size: 12px; }
+  .sent-recipient span { color: var(--ink); font-family: var(--font-mono); }
+  .sent-message { margin: 0; padding: 12px; border-radius: 8px; background: var(--surface-200); font-size: 13px; line-height: 1.5; }
   @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
 </style>
