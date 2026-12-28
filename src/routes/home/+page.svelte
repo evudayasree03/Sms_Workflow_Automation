@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
 	import AppShell from '#lib/components/AppShell.svelte';
+	import { APP_MODE_CONTEXT, type AppModeState } from '#lib/app-mode.js';
 	import LinkButton from '#lib/components/LinkButton.svelte';
 	import StatCard from '#lib/components/StatCard.svelte';
 	import DataTable, { type Column } from '#lib/components/DataTable.svelte';
@@ -7,7 +9,7 @@
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import Tabs, { type TabItem } from '#lib/components/Tabs.svelte';
 
-	let mode = $state<'Dev' | 'Production'>('Dev');
+	const appMode = getContext<AppModeState>(APP_MODE_CONTEXT);
 	let activeTab = $state('overview');
 
 	const tabs: TabItem[] = [
@@ -44,11 +46,7 @@
 	<StatusBadge status={row.status} />
 {/snippet}
 
-<AppShell
-	bind:mode
-	activeNav="Home"
-	creditsLabel={mode === 'Dev' ? '100 Demo Credits' : 'Wallet: 10,550'}
->
+<AppShell activeNav="Home">
 	<div class="header">
 		<h1>Home</h1>
 	</div>
@@ -61,18 +59,18 @@
 		<LinkButton class="home-cta" size="sm" href="/test-message">Send a Test message</LinkButton>
 	</section>
 
-	<section class="grid-2">
-		<a class="tile" href="/dlt/verify">
-			<strong>Continue with PE ID</strong>
-			<span>Complete registration and verify your DLT details</span>
-		</a>
-		<a class="tile" href="/dlt/guide">
-			<strong>New to DLT?</strong>
-			<span>Get registered</span>
-		</a>
-	</section>
+	{#if appMode.mode === 'Production'}
+		<section class="grid-2">
+			<a class="tile" href="/dlt/verify">
+				<strong>Continue with PE ID</strong>
+				<span>Complete registration and verify your DLT details</span>
+			</a>
+			<a class="tile" href="/dlt/guide">
+				<strong>New to DLT?</strong>
+				<span>Get registered</span>
+			</a>
+		</section>
 
-	{#if mode === 'Production'}
 		<div class="tabs-wrap">
 			<Tabs bind:value={activeTab} {tabs} />
 		</div>

@@ -26,7 +26,6 @@
 		to: string;
 	}
 
-	let mode = $state<'Dev' | 'Production'>('Dev');
 	let searchQuery = $state('');
 	let showFilters = $state(false);
 	let filterById = $state(true);
@@ -227,11 +226,7 @@
 	<meta name="description" content="Manage and monitor your NitroStack messaging campaigns." />
 </svelte:head>
 
-<AppShell
-	bind:mode
-	activeNav="Campaigns"
-	creditsLabel={mode === 'Dev' ? '100 Demo Credits' : 'Wallet: 10,550'}
->
+<AppShell activeNav="Campaigns">
 	<main class="campaign-page">
 		<header class="page-header">
 			<div>

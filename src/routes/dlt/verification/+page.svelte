@@ -13,7 +13,7 @@
 	}
 </script>
 
-<AppShell mode="Production" activeNav="Templates">
+<AppShell activeNav="Templates">
 	<h1>Verification of the Business Organization</h1>
 	<form
 		class="form"

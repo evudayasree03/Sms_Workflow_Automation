@@ -266,7 +266,7 @@
 	</div>
 {/snippet}
 
-<AppShell mode="Production" activeNav="Templates">
+<AppShell activeNav="Templates">
 	<div class="templates-header">
 		<div>
 			<h1>Templates</h1>

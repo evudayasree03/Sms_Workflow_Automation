@@ -11,7 +11,7 @@
 	let sent = $state(false);
 </script>
 
-<AppShell mode="Dev" activeNav="Channels" creditsLabel="100 Demo Credits">
+<AppShell activeNav="Channels">
 	<h1>Send a test message</h1>
 	<p class="muted">Messaging workflow without DLT registration</p>
 

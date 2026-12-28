@@ -1,31 +1,30 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
 	import type { Snippet } from 'svelte';
+	import { APP_MODE_CONTEXT, type AppModeState } from '#lib/app-mode.js';
 
 	interface Props {
 		workspace?: string;
 		workspaces?: string[];
-		mode?: 'Dev' | 'Production';
 		creditsLabel?: string;
 		activeNav?: string;
 		children: Snippet;
-		onmodechange?: (mode: 'Dev' | 'Production') => void;
 		onworkspacechange?: (workspace: string) => void;
 	}
 
 	let {
 		workspace = 'Zudio Retails',
 		workspaces = ['Zudio Retails', 'WestSide', 'Tata Motors'],
-		mode = $bindable<'Dev' | 'Production'>('Dev'),
-		creditsLabel = '100 Demo Credits',
+		creditsLabel,
 		activeNav = 'Home',
 		children,
-		onmodechange,
 		onworkspacechange
 	}: Props = $props();
 
+	const appMode = getContext<AppModeState>(APP_MODE_CONTEXT);
 	const navItems = [
 		{ label: 'Home', href: '/home' },
-		{ label: 'Campaigns', href: '/home#campaigns' },
+		{ label: 'Campaigns', href: '/campaign' },
 		{ label: 'APIs', href: '/home#apis' },
 		{ label: 'Contacts', href: '/home#contacts' },
 		{ label: 'Channels', href: '/test-message' },
@@ -36,6 +35,11 @@
 		{ label: 'Logs', href: '/home#logs' },
 		{ label: 'Settings', href: '/home#settings' }
 	];
+	const visibleNavItems = $derived(
+		appMode.mode === 'Dev'
+			? navItems.filter((item) => item.label === 'Home' || item.label === 'Settings')
+			: navItems
+	);
 
 	let workspaceMenu = $state<HTMLDetailsElement | null>(null);
 	let modeMenu = $state<HTMLDetailsElement | null>(null);
@@ -52,9 +56,8 @@
 		if (workspaceMenu) workspaceMenu.open = false;
 	}
 
-	function selectMode(nextMode: 'Dev' | 'Production') {
-		mode = nextMode;
-		onmodechange?.(nextMode);
+	function selectMode(nextMode: AppModeState['mode']) {
+		appMode.mode = nextMode;
 		if (modeMenu) modeMenu.open = false;
 	}
 
@@ -104,20 +107,22 @@
 		<div class="ns-sidebar-label">
 			<span>Mode</span>
 			<details bind:this={modeMenu} class="ns-select-menu">
-				<summary class="ns-select-trigger" aria-label="Mode: {mode}">{mode}</summary>
+				<summary class="ns-select-trigger" aria-label="Mode: {appMode.mode}">
+					{appMode.mode}
+				</summary>
 				<div class="ns-select-options" role="group" aria-label="Mode options">
 					<button
 						type="button"
-						class={{ 'ns-select-option--selected': mode === 'Dev' }}
-						aria-pressed={mode === 'Dev'}
+						class={{ 'ns-select-option--selected': appMode.mode === 'Dev' }}
+						aria-pressed={appMode.mode === 'Dev'}
 						onclick={() => selectMode('Dev')}
 					>
 						Dev
 					</button>
 					<button
 						type="button"
-						class={{ 'ns-select-option--selected': mode === 'Production' }}
-						aria-pressed={mode === 'Production'}
+						class={{ 'ns-select-option--selected': appMode.mode === 'Production' }}
+						aria-pressed={appMode.mode === 'Production'}
 						onclick={() => selectMode('Production')}
 					>
 						Production
@@ -127,7 +132,7 @@
 		</div>
 
 		<nav class="ns-nav">
-			{#each navItems as item}
+			{#each visibleNavItems as item}
 				<a
 					href={item.href}
 					class={{
@@ -143,8 +148,10 @@
 
 	<div class="ns-main-wrap">
 		<header class="ns-topbar">
-			<span class="ns-topbar__mode">{mode}</span>
-			<span class="ns-topbar__credits">{creditsLabel}</span>
+			<span class="ns-topbar__mode">{appMode.mode}</span>
+			<span class="ns-topbar__credits">
+				{creditsLabel ?? (appMode.mode === 'Dev' ? '100 Demo Credits' : 'Wallet: 10,550')}
+			</span>
 		</header>
 		<main class="ns-content">
 			{@render children()}

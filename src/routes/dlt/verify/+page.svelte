@@ -47,7 +47,7 @@
 	}
 </script>
 
-<AppShell mode="Production" activeNav="Templates">
+<AppShell activeNav="Templates">
 	<h1>Continue With PE ID</h1>
 	<form class="form" onsubmit={submitVerification}>
 		<Input label="Principal Entity (PE) ID" mono required bind:value={peId} />
